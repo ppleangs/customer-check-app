@@ -1132,6 +1132,280 @@
     }
     .stat-num { font-size: 19px; font-weight: 700; }
     .stat-lbl { font-size: 11.5px; color: var(--text-muted); }
+    /* Export Modal & Preview */
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 12px;
+    }
+    .export-opt {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .export-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--card-2);
+    }
+    .export-opt:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .export-opt-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .export-opt-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .export-opt-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .export-section-lbl {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+    }
+    .export-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      padding: 4px;
+    }
+    .export-seg button {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .export-seg button.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .export-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-soft);
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #cbd5e1;
+      user-select: none;
+    }
+    .export-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .preview-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .preview-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .preview-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+    .preview-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .preview-actions .btn {
+      flex: 1;
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+    }
+    .export-busy {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Print Report (Vector A4) */
+    #printReportRoot {
+      display: none;
+    }
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        background-image: none !important;
+        min-height: auto !important;
+      }
+      #updateBanner, #bootScreen, #authView, #gateView, #appView,
+      .modal-backdrop, #toastWrap {
+        display: none !important;
+      }
+      #printReportRoot {
+        display: block !important;
+        font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
+        color: #0f172a;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      .pr-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 2.5px solid #1e40af;
+        margin-bottom: 12px;
+      }
+      .pr-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pr-brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      .pr-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+      }
+      .pr-sub {
+        font-size: 11px;
+        color: #475569;
+        margin: 2px 0 0;
+      }
+      .pr-meta {
+        text-align: right;
+        font-size: 10.5px;
+        color: #475569;
+      }
+      .pr-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .pr-stat {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 7px 10px;
+        text-align: center;
+        background: #f8fafc;
+      }
+      .pr-stat.danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+      .pr-stat.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+      .pr-stat-num { font-size: 16px; font-weight: 700; }
+      .pr-stat-lbl { font-size: 10px; }
+      table.pr-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.5px;
+      }
+      table.pr-table th {
+        background: #0f2d66 !important;
+        color: #ffffff !important;
+        padding: 6px 6px;
+        text-align: left;
+        border: 1px solid #0f2d66;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.pr-table td {
+        padding: 5.5px 6px;
+        border: 1px solid #cbd5e1;
+        vertical-align: top;
+        word-break: break-word;
+      }
+      table.pr-table tr:nth-child(even) td {
+        background: #f8fafc !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table.pr-table tr {
+        break-inside: avoid;
+      }
+      .pr-badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 999px;
+        font-size: 9.5px;
+        font-weight: 700;
+        white-space: nowrap;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pr-badge-active { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+      .pr-badge-resolved { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+      .pr-foot {
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        display: flex;
+        justify-content: space-between;
+        font-size: 9.5px;
+        color: #64748b;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1212,7 +1486,7 @@
       </form>
     </div>
 
-    <div class="version-tag" id="authVersion">v1.0.1</div>
+    <div class="version-tag" id="authVersion">v1.0.2</div>
   </div>
 
   <!-- Gate Screen (Pending Approval / Suspended / No Permission) -->
@@ -1236,7 +1510,7 @@
         <button type="button" id="btnGateLogout" class="btn btn-secondary btn-block">ออกจากระบบ</button>
       </div>
     </div>
-    <div class="version-tag" id="gateVersion">v1.0.1</div>
+    <div class="version-tag" id="gateVersion">v1.0.2</div>
   </div>
 
   <!-- Main App Shell -->
@@ -1307,13 +1581,13 @@
               </svg>
               เพิ่มรายชื่อ
             </button>
-            <button type="button" id="btnExportCsv" class="btn btn-secondary btn-sm hidden">
+            <button type="button" id="btnOpenExport" class="btn btn-secondary btn-sm hidden">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              ส่งออก CSV
+              ส่งออก
             </button>
           </div>
         </div>
@@ -1386,7 +1660,17 @@
       <section id="tabLogs" class="hidden">
         <div class="sec-head">
           <h2>ประวัติการใช้งาน</h2>
-          <button type="button" id="btnRefreshLogs" class="btn btn-secondary btn-sm">รีเฟรช</button>
+          <div class="sec-tools">
+            <button type="button" id="btnOpenExportLogs" class="btn btn-secondary btn-sm hidden">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              ส่งออก
+            </button>
+            <button type="button" id="btnRefreshLogs" class="btn btn-secondary btn-sm">รีเฟรช</button>
+          </div>
         </div>
         <div class="chips" id="logFilterChips">
           <button type="button" class="chip active" data-action="all">ทั้งหมด</button>
@@ -1577,6 +1861,157 @@
     </div>
   </div>
 
+  <!-- Modal: Export Customers -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ส่งออกรายชื่อลูกค้า</h3>
+        <button type="button" class="modal-close" data-close-modal="exportModal" aria-label="ปิด">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+
+      <div id="exportModalForm">
+        <div class="export-section-lbl">ขอบเขตข้อมูล</div>
+        <div class="export-seg" id="expScopeSeg">
+          <button type="button" class="active" data-exp-scope="filtered">ตามตัวกรองปัจจุบัน</button>
+          <button type="button" data-exp-scope="all">ทั้งหมดในระบบ</button>
+        </div>
+        <div id="expScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
+
+        <div class="export-section-lbl">โทนสีรูปภาพ (PNG)</div>
+        <div class="export-seg" id="expThemeSeg">
+          <button type="button" class="active" data-exp-theme="light">โทนสว่าง (อ่านชัด)</button>
+          <button type="button" data-exp-theme="dark">โทนมืด (เข้ากับแอป)</button>
+        </div>
+
+        <label class="export-check">
+          <input type="checkbox" id="expMaskPhone" />
+          <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678) ก่อนส่งออก PDF / รูปภาพ</span>
+        </label>
+
+        <div class="export-section-lbl">เลือกรูปแบบไฟล์</div>
+        <div class="export-grid">
+          <button type="button" class="export-opt" data-exp-format="pdf">
+            <span class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#fca5a5;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+            </span>
+            <span class="export-opt-title">PDF (.pdf)</span>
+            <span class="export-opt-desc">รายงานขนาด A4 พร้อมโลโก้ 688 ภาษาไทยคมชัด</span>
+          </button>
+
+          <button type="button" class="export-opt" data-exp-format="png">
+            <span class="export-opt-icon" style="background:rgba(56,189,248,0.16);color:#7dd3fc;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            </span>
+            <span class="export-opt-title">รูปภาพ (.png)</span>
+            <span class="export-opt-desc">แบ่งแผ่นอัตโนมัติ อ่านง่ายเมื่อส่งเข้าแชท</span>
+          </button>
+
+          <button type="button" class="export-opt" data-exp-format="csv">
+            <span class="export-opt-icon" style="background:rgba(16,185,129,0.16);color:#6ee7b7;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg>
+            </span>
+            <span class="export-opt-title">CSV (.csv)</span>
+            <span class="export-opt-desc">เปิดใน Excel / Sheets และใช้สำรองข้อมูล</span>
+          </button>
+
+          <button type="button" class="export-opt" data-exp-format="json">
+            <span class="export-opt-icon" style="background:rgba(245,158,11,0.16);color:#fcd34d;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="export-opt-title">JSON (.json)</span>
+            <span class="export-opt-desc">โครงสร้างข้อมูลเต็มรูปแบบสำหรับสำรองระบบ</span>
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-block" data-exp-format="print">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          พิมพ์หน้า A4 / บันทึก PDF ตัวอักษรเวกเตอร์
+        </button>
+      </div>
+
+      <div id="exportModalBusy" class="export-busy hidden">
+        <div class="spinner"></div>
+        <div id="exportBusyText">กำลังเตรียมไฟล์...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Export Audit Logs -->
+  <div id="exportLogsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ส่งออกประวัติการใช้งาน</h3>
+        <button type="button" class="modal-close" data-close-modal="exportLogsModal" aria-label="ปิด">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div id="exportLogsForm">
+        <div class="export-section-lbl">ขอบเขตประวัติ</div>
+        <div class="export-seg" id="expLogScopeSeg">
+          <button type="button" class="active" data-exp-log-scope="filtered">ตามตัวกรองปัจจุบัน</button>
+          <button type="button" data-exp-log-scope="all">ประวัติทั้งหมด</button>
+        </div>
+        <div id="expLogScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
+
+        <div class="export-section-lbl">เลือกรูปแบบไฟล์</div>
+        <div class="export-grid" style="grid-template-columns:1fr 1fr 1fr;">
+          <button type="button" class="export-opt" data-exp-log-format="pdf">
+            <span class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#fca5a5;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <span class="export-opt-title">PDF</span>
+            <span class="export-opt-desc">สูงสุด 500 รายการ</span>
+          </button>
+          <button type="button" class="export-opt" data-exp-log-format="csv">
+            <span class="export-opt-icon" style="background:rgba(16,185,129,0.16);color:#6ee7b7;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+            </span>
+            <span class="export-opt-title">CSV</span>
+            <span class="export-opt-desc">เปิดใน Excel</span>
+          </button>
+          <button type="button" class="export-opt" data-exp-log-format="json">
+            <span class="export-opt-icon" style="background:rgba(245,158,11,0.16);color:#fcd34d;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="export-opt-title">JSON</span>
+            <span class="export-opt-desc">ข้อมูลเต็ม</span>
+          </button>
+        </div>
+      </div>
+      <div id="exportLogsBusy" class="export-busy hidden">
+        <div class="spinner"></div>
+        <div id="exportLogsBusyText">กำลังเตรียมไฟล์ประวัติ...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Export Preview & Share -->
+  <div id="exportPreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-head">
+        <h3 id="exportPreviewTitle">ไฟล์พร้อมใช้งาน</h3>
+        <button type="button" class="modal-close" data-close-modal="exportPreviewModal" aria-label="ปิด">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </div>
+      <div id="exportPreviewControls" class="hidden" style="margin-bottom:12px;">
+        <label class="export-check" style="margin-top:0;">
+          <input type="checkbox" id="cardMaskPhone" />
+          <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678)</span>
+        </label>
+      </div>
+      <div id="exportPreviewBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="exportPreviewModal">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Vector Print Container -->
+  <div id="printReportRoot"></div>
+
   <div id="toastWrap"></div>
 
   <script>
@@ -1586,7 +2021,7 @@
       // =========================================================
       // CONFIGURATION
       // =========================================================
-      const APP_VERSION = 'v1.0.1';
+      const APP_VERSION = 'v1.0.2';
       const SUPABASE_URL = 'https://koxfyacynopmdmjzwabu.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gUd2PWmOVLZl0NNXfdKPyA_YPeMjHe_';
       const AUTH_EMAIL_DOMAIN = 'pleang.com';
@@ -1615,7 +2050,7 @@
         can_add: 'เพิ่มรายชื่อ',
         can_edit_status: 'แก้ไข/ปลดสถานะ',
         can_delete: 'ลบรายชื่อถาวร',
-        can_export_csv: 'ส่งออก CSV',
+        can_export_csv: 'ส่งออกข้อมูล (CSV/PDF/รูป/JSON)',
         can_view_logs: 'ดูประวัติระบบ',
         display_name: 'ชื่อที่แสดง'
       };
@@ -1662,6 +2097,13 @@
         adminQuery: '',
         // Confirm callback
         confirmCallback: null,
+        // Export options & active preview assets
+        expScope: 'filtered',
+        expTheme: 'light',
+        expLogScope: 'filtered',
+        previewAssets: [],
+        previewCardCustomer: null,
+        logoImgCache: undefined,
         // SW update worker
         waitingWorker: null
       };
@@ -1780,6 +2222,10 @@
 
       function closeModal(id) {
         $(id).classList.add('hidden');
+        if (id === 'exportPreviewModal') {
+          clearPreviewAssets();
+          state.previewCardCustomer = null;
+        }
       }
 
       function askConfirm(title, message, okLabel, okClass, onConfirm) {
@@ -2183,6 +2629,9 @@
         if (can('can_delete')) {
           actions.push(`<button type="button" class="btn btn-danger btn-sm" data-cust-action="delete" data-cust-source="${source}" data-cust-id="${esc(c.id)}">ลบถาวร</button>`);
         }
+        if (can('can_export_csv')) {
+          actions.push(`<button type="button" class="btn btn-secondary btn-sm" data-cust-action="card-png" data-cust-source="${source}" data-cust-id="${esc(c.id)}">การ์ดรูป</button>`);
+        }
 
         const updatedNote = c.updated_by_name
           ? `อัปเดตล่าสุด: ${esc(formatThaiDateTime(c.updated_at))} โดย ${esc(c.updated_by_name)}`
@@ -2221,7 +2670,7 @@
 
         $('listHeading').textContent = allowSelect ? 'รายชื่อทั้งหมด' : 'เพิ่มรายชื่อลูกค้า';
         $('btnOpenAddCustomer').classList.toggle('hidden', !(allowSelect && allowAdd));
-        $('btnExportCsv').classList.toggle('hidden', !allowCsv);
+        $('btnOpenExport').classList.toggle('hidden', !allowCsv);
 
         $('addOnlyCard').classList.toggle('hidden', allowSelect || !allowAdd);
         $('listBrowseArea').classList.toggle('hidden', !allowSelect);
@@ -2457,78 +2906,1603 @@
         );
       }
 
-      async function exportCustomersCsv() {
-        const btn = $('btnExportCsv');
-        btn.disabled = true;
-        const origText = btn.innerHTML;
-        btn.textContent = 'กำลังเตรียมไฟล์...';
+      // =========================================================
+      // EXPORT ENGINE (CSV / JSON / PDF A4 / PNG / CARD / PRINT)
+      // Zero external PDF dependencies; native browser Thai shaping
+      // =========================================================
+      const EXPORT_FONT = "'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif";
+      const PDF_A4_W = 595.28;
+      const PDF_A4_H = 841.89;
+      const PDF_CANVAS_W = 1240;
+      const PDF_CANVAS_H = 1754;
+      const PNG_WIDTH = 1080;
+
+      function maskPhone(phone) {
+        if (!phone) return '';
+        const digits = String(phone).replace(/\D/g, '');
+        if (digits.length >= 9) {
+          return `${digits.slice(0, 3)}-xxx-${digits.slice(-4)}`;
+        }
+        if (digits.length >= 6) {
+          return `${digits.slice(0, 2)}xxx${digits.slice(-2)}`;
+        }
+        return String(phone);
+      }
+
+      function safeFileName(name) {
+        return String(name || 'export')
+          .trim()
+          .replace(/[\\/:*?"<>|\r\n]+/g, '_')
+          .replace(/\s+/g, '-')
+          .slice(0, 60) || 'export';
+      }
+
+      function todayStamp() {
+        const d = new Date();
+        return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function formatShortThaiDate(iso) {
+        if (!iso) return '-';
+        try {
+          return new Intl.DateTimeFormat('th-TH', {
+            year: '2-digit',
+            month: 'short',
+            day: 'numeric'
+          }).format(new Date(iso));
+        } catch {
+          return String(iso).slice(0, 10);
+        }
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function canShareFiles(file) {
+        try {
+          return Boolean(
+            file &&
+            typeof navigator.share === 'function' &&
+            typeof navigator.canShare === 'function' &&
+            navigator.canShare({ files: [file] })
+          );
+        } catch {
+          return false;
+        }
+      }
+
+      function triggerBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+
+      function clearPreviewAssets() {
+        state.previewAssets.forEach((item) => {
+          if (item.url) {
+            try { URL.revokeObjectURL(item.url); } catch {}
+          }
+        });
+        state.previewAssets = [];
+      }
+
+      async function waitForThaiFonts() {
+        if (!document.fonts || !document.fonts.ready) return;
+        try {
+          await Promise.race([
+            document.fonts.ready,
+            new Promise((resolve) => setTimeout(resolve, 1600))
+          ]);
+        } catch {}
+      }
+
+      async function loadLogoImage() {
+        if (state.logoImgCache !== undefined) return state.logoImgCache;
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            state.logoImgCache = img;
+            resolve(img);
+          };
+          img.onerror = () => {
+            state.logoImgCache = null;
+            resolve(null);
+          };
+          img.src = './icon-192.png';
+        });
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const rr = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      // Split Thai combining marks glued to base characters so wrapping never splits vowels/tones
+      function splitThaiClusters(str) {
+        const chars = Array.from(String(str || ''));
+        const out = [];
+        for (const ch of chars) {
+          const code = ch.charCodeAt(0);
+          const isThaiMark =
+            code === 0x0e31 ||
+            code === 0x0e33 ||
+            (code >= 0x0e34 && code <= 0x0e3a) ||
+            (code >= 0x0e47 && code <= 0x0e4e);
+          if (isThaiMark && out.length > 0) {
+            out[out.length - 1] += ch;
+          } else {
+            out.push(ch);
+          }
+        }
+        return out;
+      }
+
+      function segmentThaiWords(text) {
+        const s = String(text || '');
+        if (!s) return [];
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+          try {
+            const seg = new Intl.Segmenter('th', { granularity: 'word' });
+            return Array.from(seg.segment(s), (p) => p.segment);
+          } catch {}
+        }
+        return splitThaiClusters(s);
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth, maxLines = 0) {
+        const raw = String(text || '');
+        if (!raw.trim()) return ['-'];
+        const paragraphs = raw.split(/\r?\n/);
+        const lines = [];
+        let truncated = false;
+
+        for (let pIdx = 0; pIdx < paragraphs.length; pIdx++) {
+          const para = paragraphs[pIdx];
+          if (!para) {
+            lines.push('');
+            if (maxLines && lines.length >= maxLines) { truncated = pIdx < paragraphs.length - 1; break; }
+            continue;
+          }
+          const tokens = segmentThaiWords(para);
+          let cur = '';
+          for (const tok of tokens) {
+            const test = cur + tok;
+            if (ctx.measureText(test).width <= maxWidth) {
+              cur = test;
+            } else {
+              if (cur.trim()) {
+                lines.push(cur.trimEnd());
+                if (maxLines && lines.length >= maxLines) {
+                  truncated = true;
+                  cur = '';
+                  break;
+                }
+                cur = tok.trimStart();
+              } else {
+                cur = '';
+              }
+              // Break single extra-long token by Thai grapheme clusters
+              if (cur && ctx.measureText(cur).width > maxWidth) {
+                const clusters = splitThaiClusters(cur);
+                let chunk = '';
+                for (const cl of clusters) {
+                  if (ctx.measureText(chunk + cl).width <= maxWidth) {
+                    chunk += cl;
+                  } else {
+                    if (chunk) {
+                      lines.push(chunk);
+                      if (maxLines && lines.length >= maxLines) {
+                        truncated = true;
+                        chunk = '';
+                        break;
+                      }
+                    }
+                    chunk = cl;
+                  }
+                }
+                cur = chunk;
+                if (truncated) break;
+              }
+            }
+          }
+          if (truncated) break;
+          if (cur.trim()) {
+            lines.push(cur.trimEnd());
+            if (maxLines && lines.length >= maxLines && pIdx < paragraphs.length - 1) {
+              truncated = true;
+              break;
+            }
+          }
+        }
+
+        if (maxLines && lines.length > maxLines) {
+          lines.length = maxLines;
+          truncated = true;
+        }
+        if (truncated && lines.length > 0) {
+          let last = lines[lines.length - 1];
+          while (last.length > 1 && ctx.measureText(last + '...').width > maxWidth) {
+            const cl = splitThaiClusters(last);
+            cl.pop();
+            last = cl.join('');
+          }
+          lines[lines.length - 1] = last.trimEnd() + '...';
+        }
+        return lines.length ? lines : ['-'];
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        const b64 = dataUrl.split(',')[1] || '';
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          out[i] = bin.charCodeAt(i);
+        }
+        return out;
+      }
+
+      // Pure-JS PDF 1.4 writer wrapping JPEG canvas pages into exact A4 portrait pages
+      function buildPdfBlobFromJpegs(pages) {
+        const enc = new TextEncoder();
+        const chunks = [];
+        const offsets = [0];
+        let offset = 0;
+
+        const pushBytes = (arr) => {
+          chunks.push(arr);
+          offset += arr.length;
+        };
+        const pushStr = (s) => pushBytes(enc.encode(s));
+
+        // PDF header with binary comment marker
+        pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+
+        const totalObjs = 2 + pages.length * 3;
+        const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(' ');
+
+        // 1: Catalog
+        offsets[1] = offset;
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        // 2: Pages
+        offsets[2] = offset;
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>\nendobj\n`);
+
+        pages.forEach((pg, i) => {
+          const pageId = 3 + i * 3;
+          const contentId = pageId + 1;
+          const imgId = pageId + 2;
+
+          // Page object
+          offsets[pageId] = offset;
+          pushStr(
+            `${pageId} 0 obj\n` +
+            `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PDF_A4_W} ${PDF_A4_H}] ` +
+            `/Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\n` +
+            `endobj\n`
+          );
+
+          // Content stream drawing image full-bleed onto A4
+          const streamStr = `q\n${PDF_A4_W} 0 0 ${PDF_A4_H} 0 0 cm\n/Im0 Do\nQ\n`;
+          const streamBytes = enc.encode(streamStr);
+          offsets[contentId] = offset;
+          pushStr(`${contentId} 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n`);
+          pushBytes(streamBytes);
+          pushStr('\nendstream\nendobj\n');
+
+          // JPEG Image XObject
+          offsets[imgId] = offset;
+          pushStr(
+            `${imgId} 0 obj\n` +
+            `<< /Type /XObject /Subtype /Image /Width ${pg.width} /Height ${pg.height} ` +
+            `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${pg.bytes.length} >>\nstream\n`
+          );
+          pushBytes(pg.bytes);
+          pushStr('\nendstream\nendobj\n');
+        });
+
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${totalObjs + 1}\n`);
+        pushStr('0000000000 65535 f \n');
+        for (let id = 1; id <= totalObjs; id++) {
+          pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+        }
+        pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+        return new Blob(chunks, { type: 'application/pdf' });
+      }
+
+      // ---------------------------------------------------------
+      // Export Modal & Customer Query
+      // ---------------------------------------------------------
+      function getCustomerFilterLabel(scope) {
+        if (scope === 'all') return 'ข้อมูลทั้งหมดในระบบ';
+        const parts = [];
+        if (state.listStatus === 'active') parts.push('สถานะ: เฝ้าระวัง');
+        else if (state.listStatus === 'resolved') parts.push('สถานะ: ปลดสถานะแล้ว');
+        else parts.push('สถานะ: ทั้งหมด');
+        const q = state.listQuery.trim();
+        if (q) parts.push(`คำกรอง: "${q}"`);
+        return parts.join(' | ');
+      }
+
+      function updateExportScopeHint() {
+        $('expScopeHint').textContent = `ขอบเขตที่จะส่งออก: ${getCustomerFilterLabel(state.expScope)}`;
+      }
+
+      function openExportCustomersModal() {
+        if (!can('can_export_csv')) {
+          toast('คุณไม่มีสิทธิ์ส่งออกข้อมูล', 'error');
+          return;
+        }
+        $('exportModalForm').classList.remove('hidden');
+        $('exportModalBusy').classList.add('hidden');
+        updateExportScopeHint();
+        openModal('exportModal');
+      }
+
+      function setExportBusy(busy, msg = 'กำลังเตรียมไฟล์...') {
+        $('exportModalForm').classList.toggle('hidden', busy);
+        $('exportModalBusy').classList.toggle('hidden', !busy);
+        $('exportBusyText').textContent = msg;
+      }
+
+      async function fetchCustomersForExport(scope) {
+        const allRows = [];
+        const step = 500;
+        let offset = 0;
+        while (true) {
+          let query = state.sb
+            .from('blacklist_customers')
+            .select('id, full_name, phone, id_last4, status, reason, created_at, updated_at, created_by_name, updated_by_name');
+
+          if (scope === 'filtered') {
+            if (state.listStatus === 'active' || state.listStatus === 'resolved') {
+              query = query.eq('status', state.listStatus);
+            }
+            const q = state.listQuery.trim().toLowerCase();
+            if (q) {
+              const safe = q.replace(/[%_\\,()]/g, '');
+              const compact = safe.replace(/\s+/g, '');
+              const digits = safe.replace(/\D/g, '');
+              const orParts = [];
+              if (safe) orParts.push(`clean_name.ilike.%${safe}%`);
+              if (compact && compact !== safe) orParts.push(`compact_name.ilike.%${compact}%`);
+              if (digits.length >= 2) {
+                orParts.push(`phone_clean.ilike.%${digits}%`);
+                if (digits.length === 4) orParts.push(`id_last4.eq.${digits}`);
+              }
+              if (orParts.length > 0) query = query.or(orParts.join(','));
+            }
+          }
+
+          const { data, error } = await query
+            .order('status', { ascending: true })
+            .order('updated_at', { ascending: false })
+            .range(offset, offset + step - 1);
+
+          if (error) throw error;
+          if (!data || data.length === 0) break;
+          allRows.push(...data);
+          if (data.length < step) break;
+          offset += step;
+        }
+        return allRows;
+      }
+
+      async function runCustomerExport(format) {
+        const scope = state.expScope;
+        const theme = state.expTheme;
+        const useMask = $('expMaskPhone').checked;
+        const scopeLabel = getCustomerFilterLabel(scope);
+        const stamp = todayStamp();
+
+        setExportBusy(true, 'กำลังดึงข้อมูลจากฐานข้อมูล...');
+        try {
+          const rows = await fetchCustomersForExport(scope);
+          if (!rows.length) {
+            toast('ไม่มีข้อมูลสำหรับส่งออกตามเงื่อนไขที่เลือก', 'info');
+            return;
+          }
+
+          if (format === 'csv') {
+            const header = ['ชื่อ-นามสกุล', 'เบอร์โทร', 'เลขท้าย4ตัว', 'สถานะ', 'หมายเหตุ', 'วันที่สร้าง', 'ผู้สร้าง', 'อัปเดตล่าสุด', 'ผู้อัปเดต'];
+            const lines = [header.map(csvCell).join(',')];
+            for (const r of rows) {
+              lines.push([
+                r.full_name,
+                r.phone || '',
+                r.id_last4 || '',
+                r.status === 'active' ? 'เฝ้าระวัง' : 'ปลดสถานะแล้ว',
+                r.reason || '',
+                formatThaiDateTime(r.created_at),
+                r.created_by_name || '',
+                formatThaiDateTime(r.updated_at),
+                r.updated_by_name || ''
+              ].map(csvCell).join(','));
+            }
+            const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const filename = `customers-${scope === 'all' ? 'all' : 'filtered'}-${stamp}.csv`;
+            triggerBlobDownload(blob, filename);
+            closeModal('exportModal');
+            showFilePreviewModal('ส่งออก CSV สำเร็จ', [{
+              kind: 'file',
+              label: `ไฟล์ CSV (${rows.length.toLocaleString('th-TH')} รายการ)`,
+              filename,
+              blob,
+              meta: `${formatBytes(blob.size)} | ${scopeLabel}`
+            }]);
+            return;
+          }
+
+          if (format === 'json') {
+            const payload = {
+              app: 'customer-check-app',
+              version: APP_VERSION,
+              exported_at: new Date().toISOString(),
+              exported_by: `${state.profile.display_name} (@${state.profile.username})`,
+              scope: scopeLabel,
+              total: rows.length,
+              records: rows.map((r) => ({
+                id: r.id,
+                full_name: r.full_name,
+                phone: r.phone || null,
+                id_last4: r.id_last4 || null,
+                status: r.status,
+                reason: r.reason || null,
+                created_at: r.created_at,
+                created_by_name: r.created_by_name || null,
+                updated_at: r.updated_at,
+                updated_by_name: r.updated_by_name || null
+              }))
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const filename = `customers-backup-${stamp}.json`;
+            triggerBlobDownload(blob, filename);
+            closeModal('exportModal');
+            showFilePreviewModal('ส่งออก JSON สำเร็จ', [{
+              kind: 'file',
+              label: `ไฟล์ JSON (${rows.length.toLocaleString('th-TH')} รายการ)`,
+              filename,
+              blob,
+              meta: `${formatBytes(blob.size)} | สำรองข้อมูลเต็มรูปแบบ`
+            }]);
+            return;
+          }
+
+          if (format === 'print') {
+            closeModal('exportModal');
+            openVectorPrintReport(rows, scopeLabel, useMask);
+            return;
+          }
+
+          await waitForThaiFonts();
+          const logoImg = await loadLogoImage();
+
+          if (format === 'pdf') {
+            setExportBusy(true, `กำลังสร้างเอกสาร PDF (${rows.length.toLocaleString('th-TH')} รายการ)...`);
+            const pages = await renderCustomerTablePages(rows, {
+              width: PDF_CANVAS_W,
+              height: PDF_CANVAS_H,
+              theme: 'light',
+              maskPhone: useMask,
+              scopeLabel,
+              logoImg,
+              fixedHeight: true,
+              mime: 'image/jpeg',
+              quality: 0.9
+            });
+            const pdfBlob = buildPdfBlobFromJpegs(pages);
+            const filename = `customers-report-${stamp}.pdf`;
+            triggerBlobDownload(pdfBlob, filename);
+            closeModal('exportModal');
+            showFilePreviewModal('สร้างรายงาน PDF สำเร็จ', [{
+              kind: 'file',
+              label: `เอกสาร PDF (${pages.length} หน้า, ${rows.length.toLocaleString('th-TH')} รายการ)`,
+              filename,
+              blob: pdfBlob,
+              meta: `${formatBytes(pdfBlob.size)} | A4 แนวตั้ง | ${scopeLabel}`
+            }]);
+            return;
+          }
+
+          if (format === 'png') {
+            setExportBusy(true, `กำลังสร้างรูปภาพ (${rows.length.toLocaleString('th-TH')} รายการ)...`);
+            const pngPages = await renderCustomerTablePages(rows, {
+              width: PNG_WIDTH,
+              height: 1520,
+              theme,
+              maskPhone: useMask,
+              scopeLabel,
+              logoImg,
+              fixedHeight: false,
+              mime: 'image/png',
+              quality: 0.95
+            });
+            closeModal('exportModal');
+            const items = pngPages.map((pg, idx) => ({
+              kind: 'image',
+              label: pngPages.length > 1 ? `แผ่นที่ ${idx + 1} / ${pngPages.length}` : 'ภาพสรุปรายชื่อ',
+              filename: pngPages.length > 1 ? `customers-list-${stamp}-p${idx + 1}.png` : `customers-list-${stamp}.png`,
+              blob: pg.blob,
+              meta: `${pg.width}x${pg.height} px | ${formatBytes(pg.blob.size)}`
+            }));
+            showFilePreviewModal(
+              pngPages.length > 1 ? `สร้างรูปภาพสำเร็จ (${pngPages.length} แผ่น)` : 'สร้างรูปภาพสำเร็จ',
+              items
+            );
+            return;
+          }
+        } catch (err) {
+          toast(translateAuthError(err), 'error');
+        } finally {
+          setExportBusy(false);
+        }
+      }
+
+      // Render crisp customer report pages onto HTML5 Canvas (handles both PDF A4 & PNG Summary)
+      async function renderCustomerTablePages(rows, opts) {
+        const W = opts.width;
+        const maxH = opts.height;
+        const isDark = opts.theme === 'dark';
+        const isPdf = opts.mime === 'image/jpeg';
+        const margin = isPdf ? 56 : 36;
+        const contentW = W - margin * 2;
+
+        const palette = isDark
+          ? {
+              bg: '#0b0f19',
+              card: '#151d2e',
+              text: '#f1f5f9',
+              muted: '#94a3b8',
+              dim: '#64748b',
+              border: '#26314a',
+              zebra: '#111827',
+              rowBg: '#151d2e',
+              thBg: '#1e3a8a',
+              thText: '#f8fafc',
+              statAllBg: '#151d2e',
+              statAllBorder: '#2d3b59',
+              statAllText: '#f1f5f9',
+              statRedBg: 'rgba(239,68,68,0.16)',
+              statRedBorder: 'rgba(239,68,68,0.48)',
+              statRedText: '#fca5a5',
+              statAmberBg: 'rgba(245,158,11,0.15)',
+              statAmberBorder: 'rgba(245,158,11,0.45)',
+              statAmberText: '#fcd34d',
+              badgeRedBg: 'rgba(239,68,68,0.2)',
+              badgeRedText: '#fca5a5',
+              badgeAmberBg: 'rgba(245,158,11,0.2)',
+              badgeAmberText: '#fcd34d',
+              accent1: '#2563eb',
+              accent2: '#4f46e5'
+            }
+          : {
+              bg: '#ffffff',
+              card: '#f8fafc',
+              text: '#0f172a',
+              muted: '#475569',
+              dim: '#64748b',
+              border: '#cbd5e1',
+              zebra: '#f8fafc',
+              rowBg: '#ffffff',
+              thBg: '#0f2d66',
+              thText: '#ffffff',
+              statAllBg: '#f1f5f9',
+              statAllBorder: '#cbd5e1',
+              statAllText: '#0f172a',
+              statRedBg: '#fef2f2',
+              statRedBorder: '#fca5a5',
+              statRedText: '#b91c1c',
+              statAmberBg: '#fffbeb',
+              statAmberBorder: '#fcd34d',
+              statAmberText: '#b45309',
+              badgeRedBg: '#fee2e2',
+              badgeRedText: '#b91c1c',
+              badgeAmberBg: '#fef3c7',
+              badgeAmberText: '#b45309',
+              accent1: '#0f3d91',
+              accent2: '#1d63dc'
+            };
+
+        const activeCount = rows.filter((r) => r.status === 'active').length;
+        const resolvedCount = rows.length - activeCount;
+        const exportTime = formatThaiDateTime(new Date().toISOString());
+        const exporter = `${state.profile?.display_name || '-'} (@${state.profile?.username || '-'})`;
+
+        // Column widths scaled proportionally to contentW
+        const cols = isPdf
+          ? [
+              { key: 'idx', label: '#', w: Math.round(contentW * 0.05) },
+              { key: 'name', label: 'ชื่อ-นามสกุล', w: Math.round(contentW * 0.25) },
+              { key: 'contact', label: 'เบอร์โทร / เลขท้ายบัตร', w: Math.round(contentW * 0.19) },
+              { key: 'status', label: 'สถานะ', w: Math.round(contentW * 0.115) },
+              { key: 'reason', label: 'หมายเหตุ / สาเหตุ', w: Math.round(contentW * 0.255) },
+              { key: 'updated', label: 'อัปเดตล่าสุด', w: 0 }
+            ]
+          : [
+              { key: 'idx', label: '#', w: Math.round(contentW * 0.055) },
+              { key: 'name', label: 'ชื่อ-นามสกุล', w: Math.round(contentW * 0.26) },
+              { key: 'contact', label: 'เบอร์ / ท้ายบัตร', w: Math.round(contentW * 0.20) },
+              { key: 'status', label: 'สถานะ', w: Math.round(contentW * 0.125) },
+              { key: 'reason', label: 'หมายเหตุ', w: 0 }
+            ];
+        cols[cols.length - 1].w = contentW - cols.slice(0, -1).reduce((s, c) => s + c.w, 0);
+
+        const bodyFontSize = isPdf ? 18 : 17.5;
+        const bodyLineH = isPdf ? 25 : 24;
+        const subFontSize = isPdf ? 15 : 15;
+        const subLineH = isPdf ? 21 : 21;
+        const cellPadX = isPdf ? 10 : 10;
+        const cellPadY = isPdf ? 12 : 12;
+        const thHeight = isPdf ? 46 : 44;
+        const footerH = isPdf ? 58 : 50;
+
+        // First measure every row's wrapped lines and heights
+        const measureCanvas = document.createElement('canvas');
+        measureCanvas.width = W;
+        measureCanvas.height = 100;
+        const mctx = measureCanvas.getContext('2d');
+
+        const measured = rows.map((r, idx) => {
+          const phoneShow = r.phone ? (opts.maskPhone ? maskPhone(r.phone) : r.phone) : '';
+          const contactLines = [];
+          if (phoneShow) contactLines.push(phoneShow);
+          if (r.id_last4) contactLines.push(`XXXX-${r.id_last4}`);
+          if (contactLines.length === 0) contactLines.push('-');
+
+          mctx.font = `600 ${bodyFontSize}px ${EXPORT_FONT}`;
+          const nameCol = cols.find((c) => c.key === 'name');
+          const nameLines = wrapCanvasText(mctx, r.full_name || '-', nameCol.w - cellPadX * 2, 3);
+
+          mctx.font = `400 ${bodyFontSize - 1}px ${EXPORT_FONT}`;
+          const reasonCol = cols.find((c) => c.key === 'reason');
+          const reasonLines = wrapCanvasText(mctx, r.reason || '-', reasonCol.w - cellPadX * 2, 4);
+
+          const updatedLines = [];
+          if (isPdf) {
+            updatedLines.push(formatShortThaiDate(r.updated_at));
+            if (r.updated_by_name) {
+              mctx.font = `400 ${subFontSize}px ${EXPORT_FONT}`;
+              const byLines = wrapCanvasText(mctx, `โดย ${r.updated_by_name}`, cols[cols.length - 1].w - cellPadX * 2, 2);
+              updatedLines.push(...byLines);
+            }
+          }
+
+          const hName = nameLines.length * bodyLineH;
+          const hContact = contactLines.length * subLineH;
+          const hReason = reasonLines.length * bodyLineH;
+          const hUpdated = updatedLines.length * subLineH;
+          const rowH = Math.max(hName, hContact, hReason, hUpdated, 34) + cellPadY * 2;
+
+          return { r, idx, nameLines, contactLines, reasonLines, updatedLines, rowH };
+        });
+
+        // Paginate dynamically so no row clips
+        const firstPageHeaderH = isPdf ? 248 : 226;
+        const contPageHeaderH = isPdf ? 118 : 106;
+        const maxRowsPerPng = isPdf ? 999 : 14;
+        const pageChunks = [];
+        let cursor = 0;
+
+        while (cursor < measured.length) {
+          const isFirst = pageChunks.length === 0;
+          const headH = isFirst ? firstPageHeaderH : contPageHeaderH;
+          const limitY = maxH - footerH;
+          let y = headH + thHeight;
+          const group = [];
+          while (cursor < measured.length) {
+            const item = measured[cursor];
+            if (group.length > 0 && (y + item.rowH > limitY || group.length >= maxRowsPerPng)) break;
+            group.push(item);
+            y += item.rowH;
+            cursor += 1;
+          }
+          pageChunks.push({ items: group, isFirst, headH, endY: y });
+        }
+
+        const totalPages = pageChunks.length;
+        const results = [];
+
+        for (let p = 0; p < totalPages; p++) {
+          const chunk = pageChunks[p];
+          const canvasH = opts.fixedHeight ? maxH : Math.min(maxH, Math.ceil(chunk.endY + footerH + 14));
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = canvasH;
+          const ctx = canvas.getContext('2d');
+
+          // Background
+          ctx.fillStyle = palette.bg;
+          ctx.fillRect(0, 0, W, canvasH);
+
+          // Top accent bar
+          const grad = ctx.createLinearGradient(0, 0, W, 0);
+          grad.addColorStop(0, palette.accent1);
+          grad.addColorStop(1, palette.accent2);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, isPdf ? 10 : 8);
+
+          // Header content
+          const hy = isPdf ? 34 : 26;
+          if (chunk.isFirst) {
+            const logoSz = isPdf ? 74 : 66;
+            if (opts.logoImg) {
+              ctx.save();
+              drawRoundedRect(ctx, margin, hy, logoSz, logoSz, 15);
+              ctx.clip();
+              ctx.drawImage(opts.logoImg, margin, hy, logoSz, logoSz);
+              ctx.restore();
+            }
+            const titleX = opts.logoImg ? margin + logoSz + 18 : margin;
+            ctx.fillStyle = palette.text;
+            ctx.textBaseline = 'top';
+            ctx.font = `700 ${isPdf ? 30 : 27}px ${EXPORT_FONT}`;
+            ctx.fillText('รายงานตรวจสอบรายชื่อลูกค้า', titleX, hy + 2);
+
+            ctx.fillStyle = palette.muted;
+            ctx.font = `400 ${isPdf ? 18 : 16.5}px ${EXPORT_FONT}`;
+            const subLines = wrapCanvasText(ctx, opts.scopeLabel, contentW - logoSz - (isPdf ? 310 : 250), 2);
+            subLines.forEach((ln, li) => ctx.fillText(ln, titleX, hy + (isPdf ? 44 : 38) + li * 22));
+
+            // Right meta
+            ctx.textAlign = 'right';
+            ctx.fillStyle = palette.dim;
+            ctx.font = `400 ${isPdf ? 15.5 : 14.5}px ${EXPORT_FONT}`;
+            ctx.fillText(`วันที่ส่งออก: ${exportTime}`, W - margin, hy + 8);
+            const expLines = wrapCanvasText(ctx, `โดย: ${exporter}`, isPdf ? 280 : 230, 1);
+            ctx.fillText(expLines[0], W - margin, hy + 32);
+            ctx.textAlign = 'left';
+
+            // KPI Summary strip
+            const sy = hy + logoSz + (isPdf ? 28 : 22);
+            const gap = 14;
+            const sw = (contentW - gap * 2) / 3;
+            const sh = isPdf ? 78 : 70;
+            const kpis = [
+              { label: 'รายการทั้งหมด', val: rows.length.toLocaleString('th-TH'), bg: palette.statAllBg, bd: palette.statAllBorder, fg: palette.statAllText },
+              { label: 'เฝ้าระวัง', val: activeCount.toLocaleString('th-TH'), bg: palette.statRedBg, bd: palette.statRedBorder, fg: palette.statRedText },
+              { label: 'ปลดสถานะแล้ว', val: resolvedCount.toLocaleString('th-TH'), bg: palette.statAmberBg, bd: palette.statAmberBorder, fg: palette.statAmberText }
+            ];
+            kpis.forEach((k, ki) => {
+              const kx = margin + ki * (sw + gap);
+              drawRoundedRect(ctx, kx, sy, sw, sh, 12);
+              ctx.fillStyle = k.bg;
+              ctx.fill();
+              ctx.strokeStyle = k.bd;
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+
+              ctx.textAlign = 'center';
+              ctx.fillStyle = k.fg;
+              ctx.font = `700 ${isPdf ? 28 : 26}px ${EXPORT_FONT}`;
+              ctx.fillText(k.val, kx + sw / 2, sy + 12);
+              ctx.font = `500 ${isPdf ? 15 : 14}px ${EXPORT_FONT}`;
+              ctx.fillStyle = k.fg;
+              ctx.fillText(k.label, kx + sw / 2, sy + (isPdf ? 49 : 44));
+              ctx.textAlign = 'left';
+            });
+          } else {
+            const logoSz = isPdf ? 46 : 42;
+            if (opts.logoImg) {
+              ctx.save();
+              drawRoundedRect(ctx, margin, hy, logoSz, logoSz, 10);
+              ctx.clip();
+              ctx.drawImage(opts.logoImg, margin, hy, logoSz, logoSz);
+              ctx.restore();
+            }
+            const titleX = opts.logoImg ? margin + logoSz + 14 : margin;
+            ctx.textBaseline = 'top';
+            ctx.fillStyle = palette.text;
+            ctx.font = `700 ${isPdf ? 22 : 20}px ${EXPORT_FONT}`;
+            ctx.fillText('รายงานตรวจสอบรายชื่อลูกค้า (ต่อ)', titleX, hy + 2);
+            ctx.fillStyle = palette.muted;
+            ctx.font = `400 ${isPdf ? 15 : 14}px ${EXPORT_FONT}`;
+            ctx.fillText(`${opts.scopeLabel}`, titleX, hy + 28);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = palette.dim;
+            ctx.font = `500 ${isPdf ? 15.5 : 14.5}px ${EXPORT_FONT}`;
+            ctx.fillText(`หน้า ${p + 1} / ${totalPages}`, W - margin, hy + 14);
+            ctx.textAlign = 'left';
+          }
+
+          // Table header
+          let y = chunk.headH;
+          ctx.fillStyle = palette.thBg;
+          drawRoundedRect(ctx, margin, y, contentW, thHeight, 8);
+          ctx.fill();
+          ctx.fillStyle = palette.thText;
+          ctx.font = `600 ${isPdf ? 16.5 : 16}px ${EXPORT_FONT}`;
+          ctx.textBaseline = 'middle';
+          let cx = margin;
+          cols.forEach((col) => {
+            if (col.key === 'idx' || col.key === 'status') {
+              ctx.textAlign = 'center';
+              ctx.fillText(col.label, cx + col.w / 2, y + thHeight / 2);
+            } else {
+              ctx.textAlign = 'left';
+              ctx.fillText(col.label, cx + cellPadX, y + thHeight / 2);
+            }
+            cx += col.w;
+          });
+          ctx.textAlign = 'left';
+          y += thHeight;
+
+          // Table rows
+          ctx.textBaseline = 'top';
+          chunk.items.forEach((it, rIdx) => {
+            const { r, idx, nameLines, contactLines, reasonLines, updatedLines, rowH } = it;
+            ctx.fillStyle = rIdx % 2 === 1 ? palette.zebra : palette.rowBg;
+            ctx.fillRect(margin, y, contentW, rowH);
+
+            // Row bottom border
+            ctx.strokeStyle = palette.border;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(margin, y + rowH);
+            ctx.lineTo(margin + contentW, y + rowH);
+            ctx.stroke();
+
+            let x = margin;
+            cols.forEach((col) => {
+              if (col.key === 'idx') {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = palette.dim;
+                ctx.font = `500 ${bodyFontSize - 1}px ${EXPORT_FONT}`;
+                ctx.fillText(String(idx + 1), x + col.w / 2, y + cellPadY + 2);
+                ctx.textAlign = 'left';
+              } else if (col.key === 'name') {
+                ctx.fillStyle = palette.text;
+                ctx.font = `600 ${bodyFontSize}px ${EXPORT_FONT}`;
+                nameLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + li * bodyLineH));
+              } else if (col.key === 'contact') {
+                ctx.fillStyle = palette.muted;
+                ctx.font = `400 ${subFontSize}px ${EXPORT_FONT}`;
+                contactLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + 2 + li * subLineH));
+              } else if (col.key === 'status') {
+                const isAct = r.status === 'active';
+                const badgeText = isAct ? 'เฝ้าระวัง' : 'ปลดสถานะ';
+                const bw = col.w - 16;
+                const bh = 28;
+                const bx = x + 8;
+                const by = y + cellPadY;
+                drawRoundedRect(ctx, bx, by, bw, bh, 14);
+                ctx.fillStyle = isAct ? palette.badgeRedBg : palette.badgeAmberBg;
+                ctx.fill();
+                ctx.fillStyle = isAct ? palette.badgeRedText : palette.badgeAmberText;
+                ctx.font = `600 ${isPdf ? 14 : 13.5}px ${EXPORT_FONT}`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(badgeText, bx + bw / 2, by + bh / 2);
+                ctx.textBaseline = 'top';
+                ctx.textAlign = 'left';
+              } else if (col.key === 'reason') {
+                ctx.fillStyle = palette.text;
+                ctx.font = `400 ${bodyFontSize - 1}px ${EXPORT_FONT}`;
+                reasonLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + 1 + li * bodyLineH));
+              } else if (col.key === 'updated') {
+                ctx.fillStyle = palette.dim;
+                ctx.font = `400 ${subFontSize}px ${EXPORT_FONT}`;
+                updatedLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + 2 + li * subLineH));
+              }
+              x += col.w;
+            });
+
+            // Subtle outer left/right border
+            ctx.strokeStyle = palette.border;
+            ctx.beginPath();
+            ctx.moveTo(margin, y);
+            ctx.lineTo(margin, y + rowH);
+            ctx.moveTo(margin + contentW, y);
+            ctx.lineTo(margin + contentW, y + rowH);
+            ctx.stroke();
+
+            y += rowH;
+          });
+
+          // Footer
+          const fy = canvasH - footerH + 14;
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(margin, fy - 10);
+          ctx.lineTo(margin + contentW, fy - 10);
+          ctx.stroke();
+
+          ctx.fillStyle = palette.dim;
+          ctx.font = `400 ${isPdf ? 14 : 13.5}px ${EXPORT_FONT}`;
+          ctx.textBaseline = 'top';
+          const maskNote = opts.maskPhone ? ' | ปกปิดเบอร์โทรบางส่วน' : '';
+          ctx.fillText(`เอกสารข้อมูลภายในร้าน - กรุณาเก็บรักษาเป็นความลับ${maskNote}`, margin, fy);
+
+          ctx.textAlign = 'right';
+          ctx.fillText(`หน้า ${p + 1} / ${totalPages}  (${APP_VERSION})`, W - margin, fy);
+          ctx.textAlign = 'left';
+
+          const dataUrl = canvas.toDataURL(opts.mime, opts.quality);
+          const bytes = dataUrlToUint8Array(dataUrl);
+          const blob = new Blob([bytes], { type: opts.mime });
+          results.push({ width: W, height: canvasH, bytes, blob });
+          // Release canvas buffer
+          canvas.width = 1;
+          canvas.height = 1;
+        }
+
+        return results;
+      }
+
+      // ---------------------------------------------------------
+      // Single Customer Warning Card PNG (for sharing to LINE)
+      // ---------------------------------------------------------
+      async function openCustomerCardPreview(customer) {
+        state.previewCardCustomer = customer;
+        const mask = $('cardMaskPhone').checked;
+        await renderAndShowCustomerCard(customer, mask);
+      }
+
+      async function renderAndShowCustomerCard(c, useMask) {
+        await waitForThaiFonts();
+        const logoImg = await loadLogoImage();
+
+        const W = 1080;
+        const pad = 54;
+        const innerW = W - pad * 2;
+        const isActive = c.status === 'active';
+        const accentColor = isActive ? '#ef4444' : '#f59e0b';
+        const accentSoft = isActive ? 'rgba(239,68,68,0.16)' : 'rgba(245,158,11,0.16)';
+        const accentBorder = isActive ? 'rgba(239,68,68,0.5)' : 'rgba(245,158,11,0.5)';
+        const accentText = isActive ? '#fca5a5' : '#fcd34d';
+        const statusLabel = isActive ? 'เฝ้าระวัง' : 'ปลดสถานะแล้ว';
+
+        // Measure dynamic text height
+        const mc = document.createElement('canvas');
+        mc.width = W;
+        mc.height = 100;
+        const mctx = mc.getContext('2d');
+
+        mctx.font = `700 44px ${EXPORT_FONT}`;
+        const nameLines = wrapCanvasText(mctx, c.full_name || '-', innerW - 64, 4);
+
+        mctx.font = `400 28px ${EXPORT_FONT}`;
+        const reasonLines = wrapCanvasText(mctx, c.reason || 'ไม่มีหมายเหตุเพิ่มเติม', innerW - 64, 8);
+
+        const nameBlockH = nameLines.length * 58;
+        const reasonBoxH = Math.max(108, 66 + reasonLines.length * 42);
+        const H = Math.max(760, 180 + nameBlockH + 170 + reasonBoxH + 148);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Dark navy gradient background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(1, '#0b0f19');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer card container
+        const cardX = 30;
+        const cardY = 30;
+        const cardW = W - 60;
+        const cardH = H - 60;
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 30);
+        ctx.fillStyle = '#151d2e';
+        ctx.fill();
+        ctx.strokeStyle = '#26314a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Top colored status bar clipped to rounded card
+        ctx.save();
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 30);
+        ctx.clip();
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(cardX, cardY, cardW, 14);
+        ctx.restore();
+
+        // Header row: Logo + Title + Status Pill
+        let y = cardY + 46;
+        if (logoImg) {
+          ctx.save();
+          drawRoundedRect(ctx, pad + 10, y, 74, 74, 16);
+          ctx.clip();
+          ctx.drawImage(logoImg, pad + 10, y, 74, 74);
+          ctx.restore();
+        }
+        const tx = logoImg ? pad + 104 : pad + 10;
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = `700 28px ${EXPORT_FONT}`;
+        ctx.fillText('รายงานแจ้งเตือนลูกค้า', tx, y + 6);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `400 20px ${EXPORT_FONT}`;
+        ctx.fillText('ข้อมูลตรวจสอบภายในร้าน', tx, y + 44);
+
+        // Status pill on right
+        ctx.font = `700 22px ${EXPORT_FONT}`;
+        const pillW = Math.max(150, ctx.measureText(statusLabel).width + 44);
+        const pillH = 48;
+        const pillX = W - pad - 10 - pillW;
+        const pillY = y + 12;
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 24);
+        ctx.fillStyle = accentSoft;
+        ctx.fill();
+        ctx.strokeStyle = accentBorder;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = accentText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(statusLabel, pillX + pillW / 2, pillY + pillH / 2 + 1);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        y += 108;
+
+        // Divider
+        ctx.strokeStyle = '#26314a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad + 10, y);
+        ctx.lineTo(W - pad - 10, y);
+        ctx.stroke();
+
+        y += 30;
+
+        // Customer Name
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `500 20px ${EXPORT_FONT}`;
+        ctx.fillText('ชื่อ-นามสกุลลูกค้า', pad + 10, y);
+        y += 32;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 44px ${EXPORT_FONT}`;
+        nameLines.forEach((ln, i) => ctx.fillText(ln, pad + 10, y + i * 58));
+        y += nameBlockH + 26;
+
+        // 2-box info row: Phone + ID last 4
+        const gap = 18;
+        const boxW = (innerW - 20 - gap) / 2;
+        const boxH = 104;
+        const phoneStr = c.phone ? (useMask ? maskPhone(c.phone) : c.phone) : 'ไม่ระบุ';
+        const idStr = c.id_last4 ? `XXXX-${c.id_last4}` : 'ไม่ระบุ';
+        const infoBoxes = [
+          { lbl: 'เบอร์โทรศัพท์', val: phoneStr },
+          { lbl: 'เลขท้าย 4 ตัวบัตรประชาชน', val: idStr }
+        ];
+        infoBoxes.forEach((b, bi) => {
+          const bx = pad + 10 + bi * (boxW + gap);
+          drawRoundedRect(ctx, bx, y, boxW, boxH, 16);
+          ctx.fillStyle = '#111827';
+          ctx.fill();
+          ctx.strokeStyle = '#26314a';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = `500 18px ${EXPORT_FONT}`;
+          ctx.fillText(b.lbl, bx + 20, y + 18);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.font = `700 28px ${EXPORT_FONT}`;
+          ctx.fillText(b.val, bx + 20, y + 52);
+        });
+        y += boxH + 22;
+
+        // Reason box
+        drawRoundedRect(ctx, pad + 10, y, innerW - 20, reasonBoxH, 16);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        ctx.strokeStyle = accentBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = accentText;
+        ctx.font = `600 19px ${EXPORT_FONT}`;
+        ctx.fillText('หมายเหตุ / สาเหตุ', pad + 32, y + 18);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `400 28px ${EXPORT_FONT}`;
+        reasonLines.forEach((ln, li) => ctx.fillText(ln, pad + 32, y + 52 + li * 42));
+
+        // Footer
+        const fy = cardY + cardH - 86;
+        ctx.strokeStyle = '#26314a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad + 10, fy);
+        ctx.lineTo(W - pad - 10, fy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `400 18px ${EXPORT_FONT}`;
+        const updatedTxt = `อัปเดตล่าสุด: ${formatThaiDateTime(c.updated_at)}${c.updated_by_name ? ` โดย ${c.updated_by_name}` : ''}`;
+        ctx.fillText(updatedTxt, pad + 10, fy + 16);
+        ctx.fillStyle = '#64748b';
+        ctx.font = `400 17px ${EXPORT_FONT}`;
+        const footRight = `สร้างการ์ด: ${formatThaiDateTime(new Date().toISOString())}${useMask ? ' (ปกปิดเบอร์โทร)' : ''}`;
+        ctx.fillText(footRight, pad + 10, fy + 44);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const bytes = dataUrlToUint8Array(dataUrl);
+        const blob = new Blob([bytes], { type: 'image/png' });
+        canvas.width = 1;
+        canvas.height = 1;
+
+        const filename = `alert-card-${safeFileName(c.full_name)}-${todayStamp()}.png`;
+        showFilePreviewModal('การ์ดแจ้งเตือนรายบุคคล', [{
+          kind: 'image',
+          label: c.full_name,
+          filename,
+          blob,
+          meta: `${W}x${H} px | ${formatBytes(blob.size)}`
+        }], true);
+      }
+
+      // ---------------------------------------------------------
+      // Vector A4 HTML Print Report (window.print)
+      // ---------------------------------------------------------
+      function openVectorPrintReport(rows, scopeLabel, useMask) {
+        const activeCount = rows.filter((r) => r.status === 'active').length;
+        const resolvedCount = rows.length - activeCount;
+        const exportTime = formatThaiDateTime(new Date().toISOString());
+        const exporter = `${state.profile?.display_name || '-'} (@${state.profile?.username || '-'})`;
+
+        const trHtml = rows.map((r, i) => {
+          const isAct = r.status === 'active';
+          const phoneShow = r.phone ? (useMask ? maskPhone(r.phone) : r.phone) : '';
+          const contactParts = [];
+          if (phoneShow) contactParts.push(esc(phoneShow));
+          if (r.id_last4) contactParts.push(`XXXX-${esc(r.id_last4)}`);
+          return `
+            <tr>
+              <td style="text-align:center;width:32px;">${i + 1}</td>
+              <td style="font-weight:600;width:140px;">${esc(r.full_name)}</td>
+              <td style="width:110px;">${contactParts.join('<br />') || '-'}</td>
+              <td style="text-align:center;width:72px;"><span class="pr-badge ${isAct ? 'pr-badge-active' : 'pr-badge-resolved'}">${isAct ? 'เฝ้าระวัง' : 'ปลดสถานะ'}</span></td>
+              <td>${esc(r.reason || '-')}</td>
+              <td style="width:92px;">${esc(formatShortThaiDate(r.updated_at))}${r.updated_by_name ? `<br /><span style="color:#64748b;">โดย ${esc(r.updated_by_name)}</span>` : ''}</td>
+            </tr>
+          `;
+        }).join('');
+
+        $('printReportRoot').innerHTML = `
+          <div class="pr-head">
+            <div class="pr-brand">
+              <img src="./icon-192.png" alt="688" />
+              <div>
+                <h1 class="pr-title">รายงานตรวจสอบรายชื่อลูกค้า</h1>
+                <p class="pr-sub">${esc(scopeLabel)}</p>
+              </div>
+            </div>
+            <div class="pr-meta">
+              <div>วันที่พิมพ์: ${esc(exportTime)}</div>
+              <div>โดย: ${esc(exporter)}</div>
+            </div>
+          </div>
+          <div class="pr-stats">
+            <div class="pr-stat"><div class="pr-stat-num">${rows.length.toLocaleString('th-TH')}</div><div class="pr-stat-lbl">ทั้งหมด</div></div>
+            <div class="pr-stat danger"><div class="pr-stat-num">${activeCount.toLocaleString('th-TH')}</div><div class="pr-stat-lbl">เฝ้าระวัง</div></div>
+            <div class="pr-stat warn"><div class="pr-stat-num">${resolvedCount.toLocaleString('th-TH')}</div><div class="pr-stat-lbl">ปลดสถานะแล้ว</div></div>
+          </div>
+          <table class="pr-table">
+            <thead>
+              <tr>
+                <th style="text-align:center;">#</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>เบอร์โทร / ท้ายบัตร</th>
+                <th style="text-align:center;">สถานะ</th>
+                <th>หมายเหตุ / สาเหตุ</th>
+                <th>อัปเดตล่าสุด</th>
+              </tr>
+            </thead>
+            <tbody>${trHtml}</tbody>
+          </table>
+          <div class="pr-foot">
+            <span>เอกสารข้อมูลภายในร้าน - กรุณาเก็บรักษาเป็นความลับ${useMask ? ' (ปกปิดเบอร์โทรบางส่วน)' : ''}</span>
+            <span>${esc(APP_VERSION)}</span>
+          </div>
+        `;
+
+        setTimeout(() => {
+          window.print();
+        }, 250);
+      }
+
+      // ---------------------------------------------------------
+      // Audit Logs Export (CSV / JSON / PDF)
+      // ---------------------------------------------------------
+      function openExportLogsModal() {
+        if (!can('can_view_logs') || !can('can_export_csv')) return;
+        $('exportLogsForm').classList.remove('hidden');
+        $('exportLogsBusy').classList.add('hidden');
+        updateExportLogsHint();
+        openModal('exportLogsModal');
+      }
+
+      function updateExportLogsHint() {
+        const lbl = state.expLogScope === 'all'
+          ? 'ประวัติทุกประเภท'
+          : (state.logAction === 'all' ? 'ประวัติทุกประเภท' : `เฉพาะประเภท: ${(ACTION_META[state.logAction]?.label || state.logAction)}`);
+        $('expLogScopeHint').textContent = `ขอบเขตที่จะส่งออก: ${lbl}`;
+      }
+
+      function summarizeLogText(log) {
+        const d = log.detail || {};
+        if (log.action === 'SEARCH_CUSTOMER') {
+          return `คำค้น: "${d.query || ''}" (พบ ${d.result_count ?? 0} รายการ)`;
+        }
+        if (log.action === 'ADD_CUSTOMER') {
+          return `เพิ่มชื่อ: ${d.full_name || '-'}${d.reason ? ` (${d.reason})` : ''}`;
+        }
+        if (log.action === 'DELETE_CUSTOMER') {
+          return `ลบชื่อ: ${d.full_name || '-'}`;
+        }
+        if (log.action === 'EDIT_CUSTOMER') {
+          const b = d.before || {};
+          const a = d.after || {};
+          const diffs = [];
+          if (b.full_name !== a.full_name) diffs.push(`ชื่อ: "${b.full_name || ''}" -> "${a.full_name || ''}"`);
+          if (b.status !== a.status) {
+            const st = (s) => (s === 'active' ? 'เฝ้าระวัง' : 'ปลดสถานะ');
+            diffs.push(`สถานะ: ${st(b.status)} -> ${st(a.status)}`);
+          }
+          if (b.phone !== a.phone) diffs.push(`เบอร์โทร: ${b.phone || '-'} -> ${a.phone || '-'}`);
+          if (b.id_last4 !== a.id_last4) diffs.push(`เลขท้ายบัตร: ${b.id_last4 || '-'} -> ${a.id_last4 || '-'}`);
+          if (b.reason !== a.reason) diffs.push('แก้ไขหมายเหตุ');
+          return `แก้ไข ${a.full_name || b.full_name || '-'}: ${diffs.join(', ') || 'อัปเดตข้อมูล'}`;
+        }
+        if (log.action === 'UPDATE_PROFILE') {
+          const b = d.before || {};
+          const a = d.after || {};
+          const changes = [];
+          Object.keys(a).forEach((k) => {
+            if (b[k] !== a[k]) {
+              const lbl = PERM_LABELS[k] || k;
+              changes.push(typeof a[k] === 'boolean' ? `${lbl}: ${a[k] ? 'เปิด' : 'ปิด'}` : `${lbl}: "${b[k] || ''}" -> "${a[k] || ''}"`);
+            }
+          });
+          return `บัญชี @${d.target_username || '-'}: ${changes.join(', ') || 'ไม่มีการเปลี่ยนแปลง'}`;
+        }
+        return JSON.stringify(d);
+      }
+
+      async function runLogsExport(format) {
+        const maxFetch = format === 'pdf' ? 500 : 10000;
+        const stamp = todayStamp();
+        const scopeLabel = state.expLogScope === 'all' || state.logAction === 'all'
+          ? 'ประวัติทุกประเภท'
+          : `เฉพาะประเภท: ${ACTION_META[state.logAction]?.label || state.logAction}`;
+
+        $('exportLogsForm').classList.add('hidden');
+        $('exportLogsBusy').classList.remove('hidden');
+        $('exportLogsBusyText').textContent = 'กำลังดึงประวัติการใช้งาน...';
 
         try {
           const allRows = [];
           const step = 500;
           let offset = 0;
-          while (true) {
-            const { data, error } = await state.sb
-              .from('blacklist_customers')
-              .select('full_name, phone, id_last4, status, reason, created_at, updated_at, created_by_name, updated_by_name')
-              .order('updated_at', { ascending: false })
-              .range(offset, offset + step - 1);
-
-            if (error) {
-              toast(translateAuthError(error), 'error');
-              return;
+          while (allRows.length < maxFetch) {
+            let query = state.sb.from('audit_logs').select('*');
+            if (state.expLogScope === 'filtered' && state.logAction !== 'all') {
+              query = query.eq('action', state.logAction);
             }
+            const limitBatch = Math.min(step, maxFetch - allRows.length);
+            const { data, error } = await query
+              .order('created_at', { ascending: false })
+              .range(offset, offset + limitBatch - 1);
+            if (error) throw error;
             if (!data || data.length === 0) break;
             allRows.push(...data);
-            if (data.length < step) break;
-            offset += step;
+            if (data.length < limitBatch) break;
+            offset += limitBatch;
           }
 
-          if (allRows.length === 0) {
-            toast('ไม่มีข้อมูลสำหรับส่งออก', 'info');
+          if (!allRows.length) {
+            toast('ไม่มีประวัติสำหรับส่งออก', 'info');
             return;
           }
 
-          const header = ['ชื่อ-นามสกุล', 'เบอร์โทร', 'เลขท้าย4ตัว', 'สถานะ', 'หมายเหตุ', 'วันที่สร้าง', 'ผู้สร้าง', 'อัปเดตล่าสุด', 'ผู้อัปเดต'];
-          const lines = [header.map(csvCell).join(',')];
-          for (const r of allRows) {
-            lines.push([
-              r.full_name,
-              r.phone || '',
-              r.id_last4 || '',
-              r.status === 'active' ? 'เฝ้าระวัง' : 'ปลดสถานะแล้ว',
-              r.reason || '',
-              formatThaiDateTime(r.created_at),
-              r.created_by_name || '',
-              formatThaiDateTime(r.updated_at),
-              r.updated_by_name || ''
-            ].map(csvCell).join(','));
+          if (format === 'csv') {
+            const header = ['เวลา', 'การกระทำ', 'ผู้ทำรายการ', 'รายละเอียด'];
+            const lines = [header.map(csvCell).join(',')];
+            allRows.forEach((log) => {
+              lines.push([
+                formatThaiDateTime(log.created_at),
+                ACTION_META[log.action]?.label || log.action,
+                log.actor_name || 'system',
+                summarizeLogText(log)
+              ].map(csvCell).join(','));
+            });
+            const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const filename = `audit-logs-${stamp}.csv`;
+            triggerBlobDownload(blob, filename);
+            closeModal('exportLogsModal');
+            showFilePreviewModal('ส่งออกประวัติ CSV สำเร็จ', [{
+              kind: 'file',
+              label: `ไฟล์ CSV (${allRows.length.toLocaleString('th-TH')} รายการ)`,
+              filename,
+              blob,
+              meta: `${formatBytes(blob.size)} | ${scopeLabel}`
+            }]);
+            return;
           }
 
-          // Prepend UTF-8 BOM for proper Thai rendering in Excel
-          const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          const d = new Date();
-          const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-          a.href = url;
-          a.download = `customers-backup-${stamp}.csv`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          toast(`ส่งออกข้อมูล ${allRows.length.toLocaleString('th-TH')} รายการแล้ว`, 'success');
+          if (format === 'json') {
+            const payload = {
+              app: 'customer-check-app',
+              type: 'audit_logs',
+              version: APP_VERSION,
+              exported_at: new Date().toISOString(),
+              scope: scopeLabel,
+              total: allRows.length,
+              records: allRows
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const filename = `audit-logs-${stamp}.json`;
+            triggerBlobDownload(blob, filename);
+            closeModal('exportLogsModal');
+            showFilePreviewModal('ส่งออกประวัติ JSON สำเร็จ', [{
+              kind: 'file',
+              label: `ไฟล์ JSON (${allRows.length.toLocaleString('th-TH')} รายการ)`,
+              filename,
+              blob,
+              meta: `${formatBytes(blob.size)} | ${scopeLabel}`
+            }]);
+            return;
+          }
+
+          if (format === 'pdf') {
+            await waitForThaiFonts();
+            const logoImg = await loadLogoImage();
+            const pages = await renderLogsPdfPages(allRows, scopeLabel, logoImg);
+            const pdfBlob = buildPdfBlobFromJpegs(pages);
+            const filename = `audit-logs-${stamp}.pdf`;
+            triggerBlobDownload(pdfBlob, filename);
+            closeModal('exportLogsModal');
+            showFilePreviewModal('สร้าง PDF ประวัติสำเร็จ', [{
+              kind: 'file',
+              label: `เอกสาร PDF (${pages.length} หน้า, ${allRows.length.toLocaleString('th-TH')} รายการ)`,
+              filename,
+              blob: pdfBlob,
+              meta: `${formatBytes(pdfBlob.size)} | A4 แนวตั้ง | ${scopeLabel}`
+            }]);
+          }
+        } catch (err) {
+          toast(translateAuthError(err), 'error');
         } finally {
-          btn.disabled = false;
-          btn.innerHTML = origText;
+          $('exportLogsForm').classList.remove('hidden');
+          $('exportLogsBusy').classList.add('hidden');
         }
       }
+
+      async function renderLogsPdfPages(logs, scopeLabel, logoImg) {
+        const W = PDF_CANVAS_W;
+        const H = PDF_CANVAS_H;
+        const margin = 56;
+        const contentW = W - margin * 2;
+        const cols = [
+          { label: 'เวลา', w: 205 },
+          { label: 'การกระทำ', w: 145 },
+          { label: 'ผู้ทำรายการ', w: 185 },
+          { label: 'รายละเอียด', w: contentW - 205 - 145 - 185 }
+        ];
+        const cellPadX = 10;
+        const cellPadY = 10;
+        const lineH = 22;
+        const thH = 44;
+        const footerH = 56;
+
+        const mc = document.createElement('canvas');
+        mc.width = W;
+        mc.height = 100;
+        const mctx = mc.getContext('2d');
+
+        const measured = logs.map((log) => {
+          mctx.font = `400 14.5px ${EXPORT_FONT}`;
+          const timeLines = wrapCanvasText(mctx, formatThaiDateTime(log.created_at), cols[0].w - cellPadX * 2, 2);
+          mctx.font = `400 15.5px ${EXPORT_FONT}`;
+          const actorLines = wrapCanvasText(mctx, log.actor_name || 'system', cols[2].w - cellPadX * 2, 2);
+          const detailLines = wrapCanvasText(mctx, summarizeLogText(log), cols[3].w - cellPadX * 2, 4);
+          const rowH = Math.max(timeLines.length * lineH, actorLines.length * lineH, detailLines.length * lineH, 28) + cellPadY * 2;
+          return { log, timeLines, actorLines, detailLines, rowH };
+        });
+
+        const chunks = [];
+        let cursor = 0;
+        while (cursor < measured.length) {
+          const isFirst = chunks.length === 0;
+          const headH = isFirst ? 148 : 108;
+          let y = headH + thH;
+          const group = [];
+          while (cursor < measured.length) {
+            if (group.length > 0 && y + measured[cursor].rowH > H - footerH) break;
+            group.push(measured[cursor]);
+            y += measured[cursor].rowH;
+            cursor += 1;
+          }
+          chunks.push({ items: group, isFirst, headH });
+        }
+
+        const totalPages = chunks.length;
+        const out = [];
+        const exportTime = formatThaiDateTime(new Date().toISOString());
+
+        for (let p = 0; p < totalPages; p++) {
+          const ch = chunks[p];
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#0f3d91';
+          ctx.fillRect(0, 0, W, 10);
+
+          const hy = 32;
+          const lsz = ch.isFirst ? 60 : 44;
+          if (logoImg) {
+            ctx.save();
+            drawRoundedRect(ctx, margin, hy, lsz, lsz, 12);
+            ctx.clip();
+            ctx.drawImage(logoImg, margin, hy, lsz, lsz);
+            ctx.restore();
+          }
+          const tx = logoImg ? margin + lsz + 14 : margin;
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = '#0f172a';
+          ctx.font = `700 ${ch.isFirst ? 28 : 22}px ${EXPORT_FONT}`;
+          ctx.fillText(ch.isFirst ? 'รายงานประวัติการใช้งานระบบ' : 'รายงานประวัติการใช้งานระบบ (ต่อ)', tx, hy + 2);
+          ctx.fillStyle = '#475569';
+          ctx.font = `400 16px ${EXPORT_FONT}`;
+          ctx.fillText(`${scopeLabel} | ทั้งหมด ${logs.length.toLocaleString('th-TH')} รายการ`, tx, hy + (ch.isFirst ? 38 : 30));
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#64748b';
+          ctx.font = `400 14.5px ${EXPORT_FONT}`;
+          ctx.fillText(`ส่งออก: ${exportTime}`, W - margin, hy + 8);
+          ctx.fillText(`หน้า ${p + 1} / ${totalPages}`, W - margin, hy + 30);
+          ctx.textAlign = 'left';
+
+          let y = ch.headH;
+          ctx.fillStyle = '#0f2d66';
+          drawRoundedRect(ctx, margin, y, contentW, thH, 8);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `600 16px ${EXPORT_FONT}`;
+          ctx.textBaseline = 'middle';
+          let cx = margin;
+          cols.forEach((col) => {
+            ctx.fillText(col.label, cx + cellPadX, y + thH / 2);
+            cx += col.w;
+          });
+          y += thH;
+
+          ctx.textBaseline = 'top';
+          ch.items.forEach((it, ri) => {
+            ctx.fillStyle = ri % 2 === 1 ? '#f8fafc' : '#ffffff';
+            ctx.fillRect(margin, y, contentW, it.rowH);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(margin, y + it.rowH);
+            ctx.lineTo(margin + contentW, y + it.rowH);
+            ctx.moveTo(margin, y);
+            ctx.lineTo(margin, y + it.rowH);
+            ctx.moveTo(margin + contentW, y);
+            ctx.lineTo(margin + contentW, y + it.rowH);
+            ctx.stroke();
+
+            let x = margin;
+            ctx.fillStyle = '#475569';
+            ctx.font = `400 14.5px ${EXPORT_FONT}`;
+            it.timeLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + 2 + li * lineH));
+            x += cols[0].w;
+
+            ctx.fillStyle = '#0f2d66';
+            ctx.font = `600 15px ${EXPORT_FONT}`;
+            ctx.fillText(ACTION_META[it.log.action]?.label || it.log.action, x + cellPadX, y + cellPadY + 2);
+            x += cols[1].w;
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `500 15px ${EXPORT_FONT}`;
+            it.actorLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + li * lineH));
+            x += cols[2].w;
+
+            ctx.fillStyle = '#334155';
+            ctx.font = `400 15.5px ${EXPORT_FONT}`;
+            it.detailLines.forEach((ln, li) => ctx.fillText(ln, x + cellPadX, y + cellPadY + li * lineH));
+
+            y += it.rowH;
+          });
+
+          const fy = H - footerH + 14;
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.moveTo(margin, fy - 10);
+          ctx.lineTo(margin + contentW, fy - 10);
+          ctx.stroke();
+          ctx.fillStyle = '#64748b';
+          ctx.font = `400 14px ${EXPORT_FONT}`;
+          ctx.fillText('เอกสารข้อมูลภายในร้าน - กรุณาเก็บรักษาเป็นความลับ', margin, fy);
+          ctx.textAlign = 'right';
+          ctx.fillText(`หน้า ${p + 1} / ${totalPages}  (${APP_VERSION})`, W - margin, fy);
+          ctx.textAlign = 'left';
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          out.push({ width: W, height: H, bytes: dataUrlToUint8Array(dataUrl) });
+          canvas.width = 1;
+          canvas.height = 1;
+        }
+        return out;
+      }
+
+      // ---------------------------------------------------------
+      // Preview / Download / Web Share Modal
+      // ---------------------------------------------------------
+      function showFilePreviewModal(title, items, isSingleCard = false) {
+        clearPreviewAssets();
+        $('exportPreviewTitle').textContent = title;
+        $('exportPreviewControls').classList.toggle('hidden', !isSingleCard);
+        if (!isSingleCard) state.previewCardCustomer = null;
+
+        const assets = items.map((it) => {
+          const url = URL.createObjectURL(it.blob);
+          const file = (typeof File === 'function')
+            ? new File([it.blob], it.filename, { type: it.blob.type })
+            : null;
+          return { ...it, url, file, shareable: canShareFiles(file) };
+        });
+        state.previewAssets = assets;
+
+        const hasImages = assets.some((a) => a.kind === 'image');
+        const bodyHtml = assets.map((a, idx) => `
+          <div class="preview-item">
+            <div class="preview-item-head">
+              <strong style="color:var(--text);">${esc(a.label)}</strong>
+              <span>${esc(a.meta)}</span>
+            </div>
+            ${a.kind === 'image' ? `<img class="preview-img" src="${a.url}" alt="${esc(a.label)}" />` : `
+              <div style="font-size:13px;color:var(--text-muted);margin-bottom:10px;word-break:break-all;">
+                ชื่อไฟล์: <strong style="color:var(--text);">${esc(a.filename)}</strong>
+              </div>
+            `}
+            <div class="preview-actions">
+              ${a.shareable ? `<button type="button" class="btn btn-primary" data-preview-share="${idx}">แชร์ไฟล์</button>` : ''}
+              <button type="button" class="btn ${a.shareable ? 'btn-secondary' : 'btn-primary'}" data-preview-download="${idx}">${a.kind === 'image' ? 'บันทึกรูป' : 'ดาวน์โหลด'}</button>
+            </div>
+          </div>
+        `).join('');
+
+        const noteHtml = hasImages
+          ? '<div style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:4px;">บน iOS หรือ LINE สามารถกดค้างที่รูปภาพเพื่อบันทึกลงเครื่องได้เช่นกัน</div>'
+          : '<div style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:4px;">ระบบสั่งดาวน์โหลดไฟล์ให้อัตโนมัติแล้ว หากไม่เริ่มให้กดปุ่มด้านบน</div>';
+
+        $('exportPreviewBody').innerHTML = bodyHtml + noteHtml;
+        openModal('exportPreviewModal');
+      }
+
 
       // =========================================================
       // TAB 3: AUDIT LOGS
       // =========================================================
       async function loadLogs() {
         if (!can('can_view_logs')) return;
+        $('btnOpenExportLogs').classList.toggle('hidden', !can('can_export_csv'));
         const container = $('logsContainer');
         container.innerHTML = '<div class="empty"><div class="spinner" style="margin:0 auto 10px;"></div><p>กำลังโหลดประวัติ...</p></div>';
 
@@ -2867,7 +4841,7 @@
 
           <div style="font-size:13.5px;font-weight:600;color:#cbd5e1;margin:14px 0 8px;">สิทธิ์พิเศษเพิ่มเติม</div>
           <div style="display:flex;flex-direction:column;gap:9px;">
-            ${chkTileHtml(u.user_id, 'can_export_csv', 'ส่งออกไฟล์สำรอง CSV ได้', Boolean(u.can_export_csv || u.is_owner), lockFeature)}
+            ${chkTileHtml(u.user_id, 'can_export_csv', 'ส่งออกข้อมูล (CSV / PDF / รูปภาพ / JSON) ได้', Boolean(u.can_export_csv || u.is_owner), lockFeature)}
             ${chkTileHtml(u.user_id, 'can_view_logs', 'เปิดดูประวัติการใช้งานระบบ (Logs) ได้', Boolean(u.can_view_logs || u.is_owner), lockFeature)}
           </div>
           ${u.is_owner ? '<div class="perm-note">บัญชีเจ้าของร้านมีสิทธิ์ครบทุกฟีเจอร์โดยอัตโนมัติ</div>' : ''}
@@ -3020,7 +4994,74 @@
 
         // List tab
         $('btnOpenAddCustomer').addEventListener('click', openAddCustomerModal);
-        $('btnExportCsv').addEventListener('click', exportCustomersCsv);
+        $('btnOpenExport').addEventListener('click', openExportCustomersModal);
+        $('btnOpenExportLogs').addEventListener('click', openExportLogsModal);
+
+        // Export modal controls
+        $('expScopeSeg').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-scope]');
+          if (!btn) return;
+          document.querySelectorAll('#expScopeSeg button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.expScope = btn.dataset.expScope;
+          updateExportScopeHint();
+        });
+        $('expThemeSeg').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-theme]');
+          if (!btn) return;
+          document.querySelectorAll('#expThemeSeg button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.expTheme = btn.dataset.expTheme;
+        });
+        $('exportModal').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-format]');
+          if (!btn) return;
+          runCustomerExport(btn.dataset.expFormat);
+        });
+
+        // Export logs modal controls
+        $('expLogScopeSeg').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-log-scope]');
+          if (!btn) return;
+          document.querySelectorAll('#expLogScopeSeg button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.expLogScope = btn.dataset.expLogScope;
+          updateExportLogsHint();
+        });
+        $('exportLogsModal').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-log-format]');
+          if (!btn) return;
+          runLogsExport(btn.dataset.expLogFormat);
+        });
+
+        // Single-card privacy mask toggle inside preview modal
+        $('cardMaskPhone').addEventListener('change', () => {
+          if (state.previewCardCustomer) {
+            renderAndShowCustomerCard(state.previewCardCustomer, $('cardMaskPhone').checked);
+          }
+        });
+
+        // Preview modal share / download actions
+        $('exportPreviewBody').addEventListener('click', async (e) => {
+          const dlBtn = e.target.closest('[data-preview-download]');
+          if (dlBtn) {
+            const asset = state.previewAssets[Number(dlBtn.dataset.previewDownload)];
+            if (asset) triggerBlobDownload(asset.blob, asset.filename);
+            return;
+          }
+          const shBtn = e.target.closest('[data-preview-share]');
+          if (shBtn) {
+            const asset = state.previewAssets[Number(shBtn.dataset.previewShare)];
+            if (!asset || !asset.file) return;
+            try {
+              await navigator.share({ files: [asset.file], title: asset.label });
+            } catch (err) {
+              if (err && err.name !== 'AbortError') {
+                toast('แชร์ไฟล์ไม่สำเร็จ สามารถกดบันทึก/ดาวน์โหลดแทนได้ครับ', 'error');
+              }
+            }
+          }
+        });
         $('customerForm').addEventListener('submit', handleCustomerModalSubmit);
         $('addOnlyForm').addEventListener('submit', handleAddOnlySubmit);
 
@@ -3091,7 +5132,7 @@
           }
           // Close modal on backdrop tap
           if (e.target.classList.contains('modal-backdrop')) {
-            e.target.classList.add('hidden');
+            closeModal(e.target.id);
             return;
           }
           // Customer card action buttons
@@ -3103,6 +5144,7 @@
             if (act === 'edit') openEditCustomerModal(c);
             else if (act === 'toggle-status') toggleCustomerStatus(c);
             else if (act === 'delete') confirmDeleteCustomer(c);
+            else if (act === 'card-png') openCustomerCardPreview(c);
             return;
           }
           // Open extra permissions modal
@@ -3123,7 +5165,7 @@
         // Close topmost open modal on Escape key
         document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
-          ['confirmModal', 'extraPermModal', 'customerModal', 'accountModal'].forEach((mid) => {
+          ['confirmModal', 'exportPreviewModal', 'exportLogsModal', 'exportModal', 'extraPermModal', 'customerModal', 'accountModal'].forEach((mid) => {
             if (!$(mid).classList.contains('hidden')) closeModal(mid);
           });
         });
