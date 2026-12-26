@@ -1486,7 +1486,7 @@
       </form>
     </div>
 
-    <div class="version-tag" id="authVersion">v1.0.2</div>
+    <div class="version-tag" id="authVersion">v1.0.3</div>
   </div>
 
   <!-- Gate Screen (Pending Approval / Suspended / No Permission) -->
@@ -1510,7 +1510,7 @@
         <button type="button" id="btnGateLogout" class="btn btn-secondary btn-block">ออกจากระบบ</button>
       </div>
     </div>
-    <div class="version-tag" id="gateVersion">v1.0.2</div>
+    <div class="version-tag" id="gateVersion">v1.0.3</div>
   </div>
 
   <!-- Main App Shell -->
@@ -1581,13 +1581,16 @@
               </svg>
               เพิ่มรายชื่อ
             </button>
-            <button type="button" id="btnOpenExport" class="btn btn-secondary btn-sm hidden">
+            <button type="button" id="btnOpenExport" class="btn btn-secondary btn-sm hidden" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               ส่งออก
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;opacity:0.85;">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
             </button>
           </div>
         </div>
@@ -1661,13 +1664,16 @@
         <div class="sec-head">
           <h2>ประวัติการใช้งาน</h2>
           <div class="sec-tools">
-            <button type="button" id="btnOpenExportLogs" class="btn btn-secondary btn-sm hidden">
+            <button type="button" id="btnOpenExportLogs" class="btn btn-secondary btn-sm hidden" aria-haspopup="dialog">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               ส่งออก
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;opacity:0.85;">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
             </button>
             <button type="button" id="btnRefreshLogs" class="btn btn-secondary btn-sm">รีเฟรช</button>
           </div>
@@ -1872,25 +1878,7 @@
       </div>
 
       <div id="exportModalForm">
-        <div class="export-section-lbl">ขอบเขตข้อมูล</div>
-        <div class="export-seg" id="expScopeSeg">
-          <button type="button" class="active" data-exp-scope="filtered">ตามตัวกรองปัจจุบัน</button>
-          <button type="button" data-exp-scope="all">ทั้งหมดในระบบ</button>
-        </div>
-        <div id="expScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
-
-        <div class="export-section-lbl">โทนสีรูปภาพ (PNG)</div>
-        <div class="export-seg" id="expThemeSeg">
-          <button type="button" class="active" data-exp-theme="light">โทนสว่าง (อ่านชัด)</button>
-          <button type="button" data-exp-theme="dark">โทนมืด (เข้ากับแอป)</button>
-        </div>
-
-        <label class="export-check">
-          <input type="checkbox" id="expMaskPhone" />
-          <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678) ก่อนส่งออก PDF / รูปภาพ</span>
-        </label>
-
-        <div class="export-section-lbl">เลือกรูปแบบไฟล์</div>
+        <div class="export-section-lbl" style="margin-top:0;">เลือกรูปแบบไฟล์ที่ต้องการส่งออก</div>
         <div class="export-grid">
           <button type="button" class="export-opt" data-exp-format="pdf">
             <span class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#fca5a5;">
@@ -1925,10 +1913,30 @@
           </button>
         </div>
 
-        <button type="button" class="btn btn-secondary btn-block" data-exp-format="print">
+        <button type="button" class="btn btn-secondary btn-block" data-exp-format="print" style="margin-bottom:14px;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           พิมพ์หน้า A4 / บันทึก PDF ตัวอักษรเวกเตอร์
         </button>
+
+        <div style="border-top:1px solid var(--border-soft);padding-top:12px;">
+          <div class="export-section-lbl" style="margin-top:0;">ขอบเขตข้อมูล</div>
+          <div class="export-seg" id="expScopeSeg">
+            <button type="button" class="active" data-exp-scope="filtered">ตามตัวกรองปัจจุบัน</button>
+            <button type="button" data-exp-scope="all">ทั้งหมดในระบบ</button>
+          </div>
+          <div id="expScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
+
+          <div class="export-section-lbl">โทนสีรูปภาพ (PNG)</div>
+          <div class="export-seg" id="expThemeSeg">
+            <button type="button" class="active" data-exp-theme="light">โทนสว่าง (อ่านชัด)</button>
+            <button type="button" data-exp-theme="dark">โทนมืด (เข้ากับแอป)</button>
+          </div>
+
+          <label class="export-check">
+            <input type="checkbox" id="expMaskPhone" />
+            <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678) ก่อนส่งออก PDF / รูปภาพ</span>
+          </label>
+        </div>
       </div>
 
       <div id="exportModalBusy" class="export-busy hidden">
@@ -1948,14 +1956,7 @@
         </button>
       </div>
       <div id="exportLogsForm">
-        <div class="export-section-lbl">ขอบเขตประวัติ</div>
-        <div class="export-seg" id="expLogScopeSeg">
-          <button type="button" class="active" data-exp-log-scope="filtered">ตามตัวกรองปัจจุบัน</button>
-          <button type="button" data-exp-log-scope="all">ประวัติทั้งหมด</button>
-        </div>
-        <div id="expLogScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
-
-        <div class="export-section-lbl">เลือกรูปแบบไฟล์</div>
+        <div class="export-section-lbl" style="margin-top:0;">เลือกรูปแบบไฟล์ที่ต้องการส่งออก</div>
         <div class="export-grid" style="grid-template-columns:1fr 1fr 1fr;">
           <button type="button" class="export-opt" data-exp-log-format="pdf">
             <span class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#fca5a5;">
@@ -1979,6 +1980,15 @@
             <span class="export-opt-desc">ข้อมูลเต็ม</span>
           </button>
         </div>
+
+        <div style="border-top:1px solid var(--border-soft);padding-top:12px;">
+          <div class="export-section-lbl" style="margin-top:0;">ขอบเขตประวัติ</div>
+          <div class="export-seg" id="expLogScopeSeg">
+            <button type="button" class="active" data-exp-log-scope="filtered">ตามตัวกรองปัจจุบัน</button>
+            <button type="button" data-exp-log-scope="all">ประวัติทั้งหมด</button>
+          </div>
+          <div id="expLogScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
+        </div>
       </div>
       <div id="exportLogsBusy" class="export-busy hidden">
         <div class="spinner"></div>
@@ -1995,12 +2005,6 @@
         <button type="button" class="modal-close" data-close-modal="exportPreviewModal" aria-label="ปิด">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
-      </div>
-      <div id="exportPreviewControls" class="hidden" style="margin-bottom:12px;">
-        <label class="export-check" style="margin-top:0;">
-          <input type="checkbox" id="cardMaskPhone" />
-          <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678)</span>
-        </label>
       </div>
       <div id="exportPreviewBody"></div>
       <div class="modal-foot">
@@ -2021,7 +2025,7 @@
       // =========================================================
       // CONFIGURATION
       // =========================================================
-      const APP_VERSION = 'v1.0.2';
+      const APP_VERSION = 'v1.0.3';
       const SUPABASE_URL = 'https://koxfyacynopmdmjzwabu.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gUd2PWmOVLZl0NNXfdKPyA_YPeMjHe_';
       const AUTH_EMAIL_DOMAIN = 'pleang.com';
@@ -2102,7 +2106,6 @@
         expTheme: 'light',
         expLogScope: 'filtered',
         previewAssets: [],
-        previewCardCustomer: null,
         logoImgCache: undefined,
         // SW update worker
         waitingWorker: null
@@ -2224,7 +2227,6 @@
         $(id).classList.add('hidden');
         if (id === 'exportPreviewModal') {
           clearPreviewAssets();
-          state.previewCardCustomer = null;
         }
       }
 
@@ -2629,9 +2631,6 @@
         if (can('can_delete')) {
           actions.push(`<button type="button" class="btn btn-danger btn-sm" data-cust-action="delete" data-cust-source="${source}" data-cust-id="${esc(c.id)}">ลบถาวร</button>`);
         }
-        if (can('can_export_csv')) {
-          actions.push(`<button type="button" class="btn btn-secondary btn-sm" data-cust-action="card-png" data-cust-source="${source}" data-cust-id="${esc(c.id)}">การ์ดรูป</button>`);
-        }
 
         const updatedNote = c.updated_by_name
           ? `อัปเดตล่าสุด: ${esc(formatThaiDateTime(c.updated_at))} โดย ${esc(c.updated_by_name)}`
@@ -2927,14 +2926,6 @@
           return `${digits.slice(0, 2)}xxx${digits.slice(-2)}`;
         }
         return String(phone);
-      }
-
-      function safeFileName(name) {
-        return String(name || 'export')
-          .trim()
-          .replace(/[\\/:*?"<>|\r\n]+/g, '_')
-          .replace(/\s+/g, '-')
-          .slice(0, 60) || 'export';
       }
 
       function todayStamp() {
@@ -3848,212 +3839,6 @@
       }
 
       // ---------------------------------------------------------
-      // Single Customer Warning Card PNG (for sharing to LINE)
-      // ---------------------------------------------------------
-      async function openCustomerCardPreview(customer) {
-        state.previewCardCustomer = customer;
-        const mask = $('cardMaskPhone').checked;
-        await renderAndShowCustomerCard(customer, mask);
-      }
-
-      async function renderAndShowCustomerCard(c, useMask) {
-        await waitForThaiFonts();
-        const logoImg = await loadLogoImage();
-
-        const W = 1080;
-        const pad = 54;
-        const innerW = W - pad * 2;
-        const isActive = c.status === 'active';
-        const accentColor = isActive ? '#ef4444' : '#f59e0b';
-        const accentSoft = isActive ? 'rgba(239,68,68,0.16)' : 'rgba(245,158,11,0.16)';
-        const accentBorder = isActive ? 'rgba(239,68,68,0.5)' : 'rgba(245,158,11,0.5)';
-        const accentText = isActive ? '#fca5a5' : '#fcd34d';
-        const statusLabel = isActive ? 'เฝ้าระวัง' : 'ปลดสถานะแล้ว';
-
-        // Measure dynamic text height
-        const mc = document.createElement('canvas');
-        mc.width = W;
-        mc.height = 100;
-        const mctx = mc.getContext('2d');
-
-        mctx.font = `700 44px ${EXPORT_FONT}`;
-        const nameLines = wrapCanvasText(mctx, c.full_name || '-', innerW - 64, 4);
-
-        mctx.font = `400 28px ${EXPORT_FONT}`;
-        const reasonLines = wrapCanvasText(mctx, c.reason || 'ไม่มีหมายเหตุเพิ่มเติม', innerW - 64, 8);
-
-        const nameBlockH = nameLines.length * 58;
-        const reasonBoxH = Math.max(108, 66 + reasonLines.length * 42);
-        const H = Math.max(760, 180 + nameBlockH + 170 + reasonBoxH + 148);
-
-        const canvas = document.createElement('canvas');
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
-
-        // Dark navy gradient background
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-        bgGrad.addColorStop(0, '#0f172a');
-        bgGrad.addColorStop(1, '#0b0f19');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Outer card container
-        const cardX = 30;
-        const cardY = 30;
-        const cardW = W - 60;
-        const cardH = H - 60;
-        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 30);
-        ctx.fillStyle = '#151d2e';
-        ctx.fill();
-        ctx.strokeStyle = '#26314a';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Top colored status bar clipped to rounded card
-        ctx.save();
-        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 30);
-        ctx.clip();
-        ctx.fillStyle = accentColor;
-        ctx.fillRect(cardX, cardY, cardW, 14);
-        ctx.restore();
-
-        // Header row: Logo + Title + Status Pill
-        let y = cardY + 46;
-        if (logoImg) {
-          ctx.save();
-          drawRoundedRect(ctx, pad + 10, y, 74, 74, 16);
-          ctx.clip();
-          ctx.drawImage(logoImg, pad + 10, y, 74, 74);
-          ctx.restore();
-        }
-        const tx = logoImg ? pad + 104 : pad + 10;
-        ctx.textBaseline = 'top';
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = `700 28px ${EXPORT_FONT}`;
-        ctx.fillText('รายงานแจ้งเตือนลูกค้า', tx, y + 6);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = `400 20px ${EXPORT_FONT}`;
-        ctx.fillText('ข้อมูลตรวจสอบภายในร้าน', tx, y + 44);
-
-        // Status pill on right
-        ctx.font = `700 22px ${EXPORT_FONT}`;
-        const pillW = Math.max(150, ctx.measureText(statusLabel).width + 44);
-        const pillH = 48;
-        const pillX = W - pad - 10 - pillW;
-        const pillY = y + 12;
-        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 24);
-        ctx.fillStyle = accentSoft;
-        ctx.fill();
-        ctx.strokeStyle = accentBorder;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = accentText;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(statusLabel, pillX + pillW / 2, pillY + pillH / 2 + 1);
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'top';
-
-        y += 108;
-
-        // Divider
-        ctx.strokeStyle = '#26314a';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(pad + 10, y);
-        ctx.lineTo(W - pad - 10, y);
-        ctx.stroke();
-
-        y += 30;
-
-        // Customer Name
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = `500 20px ${EXPORT_FONT}`;
-        ctx.fillText('ชื่อ-นามสกุลลูกค้า', pad + 10, y);
-        y += 32;
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = `700 44px ${EXPORT_FONT}`;
-        nameLines.forEach((ln, i) => ctx.fillText(ln, pad + 10, y + i * 58));
-        y += nameBlockH + 26;
-
-        // 2-box info row: Phone + ID last 4
-        const gap = 18;
-        const boxW = (innerW - 20 - gap) / 2;
-        const boxH = 104;
-        const phoneStr = c.phone ? (useMask ? maskPhone(c.phone) : c.phone) : 'ไม่ระบุ';
-        const idStr = c.id_last4 ? `XXXX-${c.id_last4}` : 'ไม่ระบุ';
-        const infoBoxes = [
-          { lbl: 'เบอร์โทรศัพท์', val: phoneStr },
-          { lbl: 'เลขท้าย 4 ตัวบัตรประชาชน', val: idStr }
-        ];
-        infoBoxes.forEach((b, bi) => {
-          const bx = pad + 10 + bi * (boxW + gap);
-          drawRoundedRect(ctx, bx, y, boxW, boxH, 16);
-          ctx.fillStyle = '#111827';
-          ctx.fill();
-          ctx.strokeStyle = '#26314a';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = `500 18px ${EXPORT_FONT}`;
-          ctx.fillText(b.lbl, bx + 20, y + 18);
-          ctx.fillStyle = '#f1f5f9';
-          ctx.font = `700 28px ${EXPORT_FONT}`;
-          ctx.fillText(b.val, bx + 20, y + 52);
-        });
-        y += boxH + 22;
-
-        // Reason box
-        drawRoundedRect(ctx, pad + 10, y, innerW - 20, reasonBoxH, 16);
-        ctx.fillStyle = '#111827';
-        ctx.fill();
-        ctx.strokeStyle = accentBorder;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = accentText;
-        ctx.font = `600 19px ${EXPORT_FONT}`;
-        ctx.fillText('หมายเหตุ / สาเหตุ', pad + 32, y + 18);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = `400 28px ${EXPORT_FONT}`;
-        reasonLines.forEach((ln, li) => ctx.fillText(ln, pad + 32, y + 52 + li * 42));
-
-        // Footer
-        const fy = cardY + cardH - 86;
-        ctx.strokeStyle = '#26314a';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(pad + 10, fy);
-        ctx.lineTo(W - pad - 10, fy);
-        ctx.stroke();
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = `400 18px ${EXPORT_FONT}`;
-        const updatedTxt = `อัปเดตล่าสุด: ${formatThaiDateTime(c.updated_at)}${c.updated_by_name ? ` โดย ${c.updated_by_name}` : ''}`;
-        ctx.fillText(updatedTxt, pad + 10, fy + 16);
-        ctx.fillStyle = '#64748b';
-        ctx.font = `400 17px ${EXPORT_FONT}`;
-        const footRight = `สร้างการ์ด: ${formatThaiDateTime(new Date().toISOString())}${useMask ? ' (ปกปิดเบอร์โทร)' : ''}`;
-        ctx.fillText(footRight, pad + 10, fy + 44);
-
-        const dataUrl = canvas.toDataURL('image/png');
-        const bytes = dataUrlToUint8Array(dataUrl);
-        const blob = new Blob([bytes], { type: 'image/png' });
-        canvas.width = 1;
-        canvas.height = 1;
-
-        const filename = `alert-card-${safeFileName(c.full_name)}-${todayStamp()}.png`;
-        showFilePreviewModal('การ์ดแจ้งเตือนรายบุคคล', [{
-          kind: 'image',
-          label: c.full_name,
-          filename,
-          blob,
-          meta: `${W}x${H} px | ${formatBytes(blob.size)}`
-        }], true);
-      }
-
-      // ---------------------------------------------------------
       // Vector A4 HTML Print Report (window.print)
       // ---------------------------------------------------------
       function openVectorPrintReport(rows, scopeLabel, useMask) {
@@ -4454,11 +4239,9 @@
       // ---------------------------------------------------------
       // Preview / Download / Web Share Modal
       // ---------------------------------------------------------
-      function showFilePreviewModal(title, items, isSingleCard = false) {
+      function showFilePreviewModal(title, items) {
         clearPreviewAssets();
         $('exportPreviewTitle').textContent = title;
-        $('exportPreviewControls').classList.toggle('hidden', !isSingleCard);
-        if (!isSingleCard) state.previewCardCustomer = null;
 
         const assets = items.map((it) => {
           const url = URL.createObjectURL(it.blob);
@@ -5034,13 +4817,6 @@
           runLogsExport(btn.dataset.expLogFormat);
         });
 
-        // Single-card privacy mask toggle inside preview modal
-        $('cardMaskPhone').addEventListener('change', () => {
-          if (state.previewCardCustomer) {
-            renderAndShowCustomerCard(state.previewCardCustomer, $('cardMaskPhone').checked);
-          }
-        });
-
         // Preview modal share / download actions
         $('exportPreviewBody').addEventListener('click', async (e) => {
           const dlBtn = e.target.closest('[data-preview-download]');
@@ -5144,7 +4920,6 @@
             if (act === 'edit') openEditCustomerModal(c);
             else if (act === 'toggle-status') toggleCustomerStatus(c);
             else if (act === 'delete') confirmDeleteCustomer(c);
-            else if (act === 'card-png') openCustomerCardPreview(c);
             return;
           }
           // Open extra permissions modal
