@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0f19" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="เช็กชื่อลูกค้า" />
@@ -43,7 +45,10 @@
       --radius-sm: 12px;
       --nav-h: 68px;
       --topbar-h: 60px;
+      --sidebar-w: 0px;
+      --banner-h: 0px;
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      color-scheme: dark;
     }
 
     * {
@@ -59,15 +64,27 @@
       font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
       font-size: 15px;
       line-height: 1.5;
+      min-height: 100vh;
       min-height: 100dvh;
       overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
     }
 
-    body {
+    /* Fixed pseudo-element avoids iOS WebKit background-attachment: fixed jitter */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background-image:
-        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(124, 92, 255, 0.16), transparent),
-        radial-gradient(ellipse 60% 35% at 100% 100%, rgba(56, 189, 248, 0.06), transparent);
-      background-attachment: fixed;
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(124, 92, 255, 0.18), transparent),
+        radial-gradient(ellipse 65% 40% at 100% 100%, rgba(56, 189, 248, 0.08), transparent);
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     button, input, textarea, select {
@@ -78,22 +95,32 @@
 
     .hidden { display: none !important; }
 
-    /* Update Banner */
-    #updateBanner {
+    /* Top Banner Stack (Update + In-App WebView notice) */
+    #bannerStack {
       position: fixed;
-      top: env(safe-area-inset-top, 0);
+      top: 0;
       left: 0;
       right: 0;
-      z-index: 90;
-      background: linear-gradient(90deg, #5b21b6, #6d28d9);
-      color: #fff;
-      padding: 10px 16px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-banner {
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       font-size: 13.5px;
+      line-height: 1.35;
       box-shadow: var(--shadow);
+    }
+    .top-banner.is-first-visible {
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    }
+    #updateBanner {
+      background: linear-gradient(90deg, #5b21b6, #6d28d9);
+      color: #fff;
     }
     #updateBanner button {
       background: #fff;
@@ -105,19 +132,51 @@
       font-size: 13px;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    #inAppBanner {
+      background: linear-gradient(90deg, #92400e, #b45309);
+      color: #fffbeb;
+      font-size: 13px;
+    }
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .banner-actions button {
+      background: rgba(255, 255, 255, 0.94);
+      color: #78350f;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .banner-actions button.banner-dismiss {
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      padding: 6px 10px;
     }
 
     /* App Shell */
     .shell {
+      width: 100%;
       max-width: 600px;
       margin: 0 auto;
+      min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
+      padding-top: var(--banner-h);
     }
 
     /* Loading Overlay */
     #bootScreen {
+      min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -125,7 +184,7 @@
       justify-content: center;
       gap: 14px;
       color: var(--text-muted);
-      padding: 24px;
+      padding: calc(24px + var(--banner-h)) 24px 24px;
       text-align: center;
     }
     .spinner {
@@ -140,14 +199,25 @@
 
     /* Auth Screen */
     .auth-wrap {
+      min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 24px 16px 32px;
-      max-width: 440px;
+      padding: calc(24px + env(safe-area-inset-top, 0px) + var(--banner-h)) max(16px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      max-width: 460px;
       margin: 0 auto;
       width: 100%;
+    }
+    .auth-grid {
+      width: 100%;
+    }
+    .auth-features {
+      display: none;
+    }
+    .sidebar-brand,
+    .sidebar-footer {
+      display: none;
     }
     .brand-head {
       text-align: center;
@@ -244,10 +314,30 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
+      font-size: 16px;
       color: var(--text);
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
       min-height: 46px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+    input[type="search"] {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="search"]::-webkit-search-decoration,
+    input[type="search"]::-webkit-search-cancel-button,
+    input[type="search"]::-webkit-search-results-button,
+    input[type="search"]::-webkit-search-results-decoration {
+      display: none;
+      -webkit-appearance: none;
     }
     .textarea {
       min-height: 88px;
@@ -391,12 +481,12 @@
     /* Top Bar */
     .topbar {
       position: sticky;
-      top: 0;
+      top: var(--banner-h);
       z-index: 30;
       height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
       padding-top: env(safe-area-inset-top, 0px);
-      padding-left: 16px;
-      padding-right: 16px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
       background: rgba(11, 15, 25, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -466,7 +556,11 @@
     /* Main Content */
     .main {
       flex: 1;
-      padding: 16px 16px calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px);
+      min-width: 0;
+      padding: 16px max(16px, env(safe-area-inset-right, 0px)) calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));
+    }
+    body.kbd-open .main {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
     }
 
     /* Bottom Nav */
@@ -480,6 +574,8 @@
       z-index: 40;
       height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
       background: rgba(15, 21, 36, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
@@ -487,6 +583,9 @@
       display: flex;
       align-items: stretch;
       justify-content: space-around;
+    }
+    body.kbd-open .bottom-nav {
+      display: none;
     }
     .nav-item {
       flex: 1;
@@ -549,7 +648,7 @@
       padding-left: 42px;
       padding-right: 38px;
       min-height: 50px;
-      font-size: 15.5px;
+      font-size: 16px;
     }
     .search-input-wrap .s-icon {
       position: absolute;
@@ -609,12 +708,20 @@
       color: #cbd5e1;
     }
 
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .cust-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 15px 16px;
-      margin-bottom: 12px;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
     .cust-card.is-active {
       border-left: 4px solid var(--danger);
@@ -654,6 +761,8 @@
       margin-bottom: 10px;
     }
     .cust-foot {
+      margin-top: auto;
+      padding-top: 8px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -694,8 +803,24 @@
       padding-bottom: 4px;
       margin-bottom: 12px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .chips::-webkit-scrollbar { display: none; }
+    @media (pointer: fine) {
+      .chips {
+        scrollbar-width: thin;
+        scrollbar-color: #334155 transparent;
+        padding-bottom: 6px;
+      }
+      .chips::-webkit-scrollbar {
+        display: block;
+        height: 6px;
+      }
+      .chips::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 999px;
+      }
+    }
     .chip {
       background: var(--card);
       border: 1px solid var(--border);
@@ -743,7 +868,10 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
-      margin-bottom: 14px;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
       transition: border-color 0.15s ease;
     }
     .user-card.is-pending { border-color: var(--warning-border); }
@@ -826,9 +954,28 @@
       user-select: none;
       font-size: 13px;
       font-weight: 500;
+      line-height: 1.3;
       color: #cbd5e1;
       transition: all 0.14s ease;
       min-height: 42px;
+      min-width: 0;
+    }
+    .chk-tile:focus-within,
+    .export-check:focus-within {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.3);
+    }
+    button:focus-visible,
+    .chip:focus-visible,
+    .nav-item:focus-visible,
+    .icon-btn:focus-visible,
+    .avatar-btn:focus-visible,
+    .modal-close:focus-visible,
+    .sub-perm-btn:focus-visible,
+    .export-opt:focus-visible {
+      outline: 2px solid #a78bfa;
+      outline-offset: 2px;
     }
     .chk-tile:hover:not(.disabled) {
       border-color: var(--border);
@@ -925,7 +1072,10 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 13px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
     .log-top {
       display: flex;
@@ -996,7 +1146,8 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding: 12px;
+      padding: max(12px, env(safe-area-inset-top, 0px), var(--banner-h)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+      overscroll-behavior: contain;
     }
     @media (min-width: 540px) {
       .modal-backdrop {
@@ -1006,14 +1157,16 @@
     .modal {
       width: 100%;
       max-width: 480px;
+      max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      margin-bottom: env(safe-area-inset-bottom, 0px);
     }
     .modal-head {
       display: flex;
@@ -1052,6 +1205,7 @@
       bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 14px);
       left: 50%;
       transform: translateX(-50%);
+      transition: bottom 0.15s ease;
       z-index: 100;
       display: flex;
       flex-direction: column;
@@ -1277,7 +1431,429 @@
       text-align: center;
     }
 
-    /* Print Report (Vector A4) */
+
+    /* Keyboard open rule (mobile only) */
+    @media (max-width: 767px) {
+      body.kbd-open #toastWrap {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      }
+    }
+
+    /* Full-width filter toolbar helper */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-toolbar .search-box,
+    .filter-toolbar .chips {
+      margin-bottom: 0;
+    }
+    .add-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 16px;
+    }
+    .preview-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =========================================================
+       TABLET (768px - 1023px): Full-width + Left Icon Rail
+       ========================================================= */
+    @media (min-width: 768px) {
+      :root {
+        --sidebar-w: 92px;
+      }
+      body.kbd-open .bottom-nav {
+        display: flex;
+      }
+      .shell {
+        max-width: none;
+        width: 100%;
+        padding-top: var(--banner-h);
+        display: grid;
+        grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "nav topbar"
+          "nav main";
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      .topbar {
+        grid-area: topbar;
+        height: calc(64px + env(safe-area-inset-top, 0px));
+        padding-left: 24px;
+        padding-right: max(24px, env(safe-area-inset-right, 0px));
+      }
+      .topbar-logo {
+        display: none;
+      }
+      .topbar-title {
+        font-size: 19px;
+      }
+      .topbar-sub {
+        font-size: 12.5px;
+      }
+      .main {
+        grid-area: main;
+        padding: 22px max(24px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) 24px;
+        max-width: none;
+        width: 100%;
+      }
+      /* Transform bottom-nav into sticky full-height left navigation rail */
+      .bottom-nav {
+        grid-area: nav;
+        position: sticky;
+        top: var(--banner-h);
+        left: auto;
+        bottom: auto;
+        transform: none;
+        width: var(--sidebar-w);
+        max-width: none;
+        height: calc(100vh - var(--banner-h));
+        height: calc(100dvh - var(--banner-h));
+        border-top: none;
+        border-right: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 8px calc(16px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+        gap: 6px;
+        z-index: 35;
+      }
+      .sidebar-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 4px 16px;
+        margin-bottom: 6px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .sidebar-brand img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        border-radius: 11px;
+        flex-shrink: 0;
+      }
+      .sidebar-brand-text {
+        display: none;
+      }
+      .nav-item {
+        flex: 0 0 auto;
+        min-height: 60px;
+        border-radius: 12px;
+        padding: 10px 6px;
+        font-size: 12px;
+        gap: 5px;
+      }
+      .nav-item:hover {
+        background: var(--card-2);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: var(--accent-soft);
+        color: #e9d5ff;
+        font-weight: 600;
+      }
+      .nav-item.active::before {
+        top: 20%;
+        bottom: 20%;
+        left: 0;
+        right: auto;
+        width: 3px;
+        height: auto;
+        border-radius: 0 4px 4px 0;
+      }
+      .nav-badge {
+        top: 6px;
+        right: 12px;
+      }
+      .chips {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+      .filter-toolbar {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .filter-toolbar .search-box {
+        flex: 1 1 300px;
+      }
+      .filter-toolbar .search-input-wrap {
+        flex: 1 1 260px;
+      }
+      .filter-toolbar .chips {
+        flex: 0 1 auto;
+      }
+      .sec-head h2 {
+        font-size: 21px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 14px;
+        align-items: stretch;
+      }
+      #usersContainer.cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 16px;
+      }
+      .cards-grid > .empty,
+      .cards-grid > .alert-box,
+      .cards-grid > .result-banner {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+      }
+      .add-form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .add-form-grid .span-2 {
+        grid-column: 1 / -1;
+      }
+      #addOnlyCard {
+        max-width: 780px;
+      }
+      .stat-strip {
+        gap: 12px;
+      }
+      .stat-tile {
+        padding: 14px 16px;
+      }
+      .stat-num {
+        font-size: 24px;
+      }
+      .modal {
+        max-width: 560px;
+        padding: 24px;
+      }
+      #exportModal .modal,
+      #exportPreviewModal .modal {
+        max-width: 640px;
+      }
+      .preview-grid.multi {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .preview-grid.multi .preview-item {
+        margin-bottom: 0;
+      }
+      #toastWrap {
+        left: auto;
+        right: 24px;
+        bottom: 24px;
+        transform: none;
+        width: 380px;
+      }
+      .auth-wrap {
+        max-width: 960px;
+        padding: calc(32px + env(safe-area-inset-top, 0px) + var(--banner-h)) 32px calc(32px + env(safe-area-inset-bottom, 0px));
+      }
+      .auth-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+      #gateView {
+        max-width: 520px;
+      }
+      .brand-head {
+        text-align: left;
+        margin-bottom: 0;
+      }
+      .brand-icon {
+        margin: 0 0 20px;
+        width: 124px;
+        height: 124px;
+      }
+      .brand-head h1 {
+        font-size: 29px;
+        margin-bottom: 8px;
+      }
+      .brand-head p {
+        font-size: 15.5px;
+      }
+      .auth-features {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 22px;
+        padding: 0;
+        list-style: none;
+      }
+      .auth-features li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #cbd5e1;
+      }
+      .auth-features li span.af-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+      .auth-wrap .card {
+        padding: 26px;
+      }
+    }
+
+    /* =========================================================
+       LARGE TABLET LANDSCAPE & DESKTOP (>= 1024px): Full Sidebar
+       ========================================================= */
+    @media (min-width: 1024px) {
+      :root {
+        --sidebar-w: 248px;
+      }
+      .topbar {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+      .main {
+        padding: 24px 28px 36px;
+      }
+      .bottom-nav {
+        padding: 18px 14px 16px;
+        gap: 5px;
+      }
+      .sidebar-brand {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 4px 8px 18px;
+        margin-bottom: 8px;
+      }
+      .sidebar-brand-text {
+        display: block;
+        min-width: 0;
+      }
+      .sidebar-brand-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sidebar-brand-sub {
+        font-size: 11.5px;
+        color: var(--text-muted);
+      }
+      .nav-item {
+        flex-direction: row;
+        justify-content: flex-start;
+        min-height: 46px;
+        padding: 10px 14px;
+        gap: 12px;
+        font-size: 14.5px;
+      }
+      .nav-badge {
+        position: static;
+        margin-left: auto;
+      }
+      .sidebar-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid var(--border-soft);
+      }
+      .sf-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: var(--bg-elev);
+        border: 1px solid var(--border-soft);
+        cursor: pointer;
+        text-align: left;
+        width: 100%;
+      }
+      .sf-user:hover {
+        background: var(--card-2);
+        border-color: var(--border);
+      }
+      .sf-av {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #2e2559;
+        border: 1.5px solid var(--accent);
+        color: #e9d5ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+      .sf-meta {
+        min-width: 0;
+        flex: 1;
+      }
+      .sf-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sf-role {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+      .sf-ver {
+        text-align: center;
+        font-size: 11px;
+        color: var(--text-dim);
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 16px;
+      }
+      #usersContainer.cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+      }
+      #logsContainer.cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+        gap: 14px;
+      }
+      #searchForm.search-box .btn-primary {
+        padding: 0 28px;
+      }
+    }
+
+    @media (min-width: 1440px) {
+      .main {
+        padding: 28px 36px 40px;
+      }
+      .topbar {
+        padding-left: 36px;
+        padding-right: 36px;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      }
+      #usersContainer.cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      }
+    }
+
+    /* Print Report (Vector A4 + Clean Fallback for Ctrl+P / Cmd+P) */
     #printReportRoot {
       display: none;
     }
@@ -1286,17 +1862,64 @@
         size: A4 portrait;
         margin: 12mm;
       }
+      :root {
+        color-scheme: light !important;
+      }
       html, body {
+        color-scheme: light !important;
         background: #ffffff !important;
         color: #0f172a !important;
         background-image: none !important;
         min-height: auto !important;
       }
-      #updateBanner, #bootScreen, #authView, #gateView, #appView,
-      .modal-backdrop, #toastWrap {
+      body::before {
         display: none !important;
       }
-      #printReportRoot {
+      #bannerStack, #updateBanner, #inAppBanner, #bootScreen,
+      .modal-backdrop, #toastWrap, .bottom-nav, .topbar,
+      .search-box, .filter-toolbar, .chips, .pager, .sec-tools,
+      .cust-actions, .guide-box, .sub-perm-btn, .version-tag {
+        display: none !important;
+      }
+      /* Default Ctrl+P / Cmd+P prints active app view cleanly */
+      body:not(.printing-report) #appView {
+        display: block !important;
+        max-width: none !important;
+        padding: 0 !important;
+      }
+      body:not(.printing-report) .main {
+        padding: 0 !important;
+      }
+      body:not(.printing-report) .cards-grid {
+        display: block !important;
+      }
+      body:not(.printing-report) .cust-card,
+      body:not(.printing-report) .log-card,
+      body:not(.printing-report) .user-card,
+      body:not(.printing-report) .stat-tile,
+      body:not(.printing-report) .cust-reason {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+      body:not(.printing-report) .badge,
+      body:not(.printing-report) .stat-num,
+      body:not(.printing-report) .cust-meta,
+      body:not(.printing-report) .cust-foot,
+      body:not(.printing-report) .log-detail,
+      body:not(.printing-report) .user-sub {
+        color: #0f172a !important;
+      }
+      /* Explicit Vector A4 Report mode */
+      body.printing-report #authView,
+      body.printing-report #gateView,
+      body.printing-report #appView {
+        display: none !important;
+      }
+      body.printing-report #printReportRoot {
         display: block !important;
         font-family: 'Noto Sans Thai', 'Inter', system-ui, sans-serif;
         color: #0f172a;
@@ -1409,9 +2032,18 @@
   </style>
 </head>
 <body>
-  <div id="updateBanner" class="hidden">
-    <span>มีเวอร์ชันใหม่พร้อมใช้งาน</span>
-    <button type="button" id="btnApplyUpdate">อัปเดตตอนนี้</button>
+  <div id="bannerStack">
+    <div id="inAppBanner" class="top-banner hidden" role="status">
+      <span id="inAppBannerText">กำลังเปิดผ่านเบราว์เซอร์ในแอปแชท อาจบันทึกไฟล์หรือติดตั้งแอปไม่ได้</span>
+      <div class="banner-actions">
+        <button type="button" id="btnCopyAppUrl">คัดลอกลิงก์</button>
+        <button type="button" id="btnDismissInApp" class="banner-dismiss" aria-label="ปิดคำเตือน">ปิด</button>
+      </div>
+    </div>
+    <div id="updateBanner" class="top-banner hidden" role="status">
+      <span>มีเวอร์ชันใหม่พร้อมใช้งาน</span>
+      <button type="button" id="btnApplyUpdate">อัปเดตตอนนี้</button>
+    </div>
   </div>
 
   <!-- Boot Loader -->
@@ -1422,15 +2054,22 @@
 
   <!-- Auth View -->
   <div id="authView" class="auth-wrap hidden">
-    <div class="brand-head">
-      <div class="brand-icon">
-        <img src="./icon-512.png" alt="โลโก้ 688" />
+    <div class="auth-grid">
+      <div class="brand-head">
+        <div class="brand-icon">
+          <img src="./icon-512.png" alt="โลโก้ 688" />
+        </div>
+        <h1>ระบบตรวจสอบรายชื่อลูกค้า</h1>
+        <p>เข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่าน</p>
+        <ul class="auth-features">
+          <li><span class="af-dot"></span><span>ค้นหาชื่อ เบอร์โทร หรือเลขท้าย 4 ตัวได้อย่างรวดเร็ว</span></li>
+          <li><span class="af-dot"></span><span>จัดการสิทธิ์พนักงานรายคน พร้อมบันทึกประวัติการใช้งาน</span></li>
+          <li><span class="af-dot"></span><span>ส่งออก PDF, รูปภาพ PNG, CSV และ JSON ได้ทันที</span></li>
+          <li><span class="af-dot"></span><span>รองรับเต็มหน้าจอทั้งมือถือ แท็บเล็ต และคอมพิวเตอร์</span></li>
+        </ul>
       </div>
-      <h1>ระบบตรวจสอบรายชื่อลูกค้า</h1>
-      <p>เข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่าน</p>
-    </div>
 
-    <div class="card">
+      <div class="card">
       <div class="seg-tabs">
         <button type="button" id="tabLoginBtn" class="active">เข้าสู่ระบบ</button>
         <button type="button" id="tabSignupBtn">สมัครใช้งาน</button>
@@ -1484,9 +2123,10 @@
         </div>
         <button type="submit" id="btnSignupSubmit" class="btn btn-primary btn-block">ส่งคำขอสมัครใช้งาน</button>
       </form>
+      </div>
     </div>
 
-    <div class="version-tag" id="authVersion">v1.0.3</div>
+    <div class="version-tag" id="authVersion">v1.0.4</div>
   </div>
 
   <!-- Gate Screen (Pending Approval / Suspended / No Permission) -->
@@ -1510,7 +2150,7 @@
         <button type="button" id="btnGateLogout" class="btn btn-secondary btn-block">ออกจากระบบ</button>
       </div>
     </div>
-    <div class="version-tag" id="gateVersion">v1.0.3</div>
+    <div class="version-tag" id="gateVersion">v1.0.4</div>
   </div>
 
   <!-- Main App Shell -->
@@ -1567,7 +2207,7 @@
           <p>พิมพ์ชื่อ-นามสกุลอย่างน้อย 2 ตัวอักษร หรือเบอร์โทร/เลขท้ายบัตรอย่างน้อย 4 หลักแล้วกดค้นหา</p>
         </div>
 
-        <div id="searchResults"></div>
+        <div id="searchResults" class="cards-grid"></div>
       </section>
 
       <!-- TAB: CUSTOMERS LIST / ADD -->
@@ -1581,16 +2221,13 @@
               </svg>
               เพิ่มรายชื่อ
             </button>
-            <button type="button" id="btnOpenExport" class="btn btn-secondary btn-sm hidden" aria-haspopup="dialog">
+            <button type="button" id="btnOpenExport" class="btn btn-secondary btn-sm hidden">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               ส่งออก
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;opacity:0.85;">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
             </button>
           </div>
         </div>
@@ -1601,28 +2238,30 @@
             บัญชีของคุณมีสิทธิ์เพิ่มรายชื่อลูกค้า แต่ไม่มีสิทธิ์เปิดดูรายการทั้งหมด
           </div>
           <form id="addOnlyForm">
-            <div class="field">
-              <label for="aoFullName">ชื่อ-นามสกุล *</label>
-              <input id="aoFullName" class="input" type="text" placeholder="ระบุชื่อ-นามสกุลลูกค้า" required />
-            </div>
-            <div class="field">
-              <label for="aoPhone">เบอร์โทรศัพท์ (ไม่บังคับ)</label>
-              <input id="aoPhone" class="input" type="tel" placeholder="เช่น 0812345678" />
-            </div>
-            <div class="field">
-              <label for="aoIdLast4">เลขท้าย 4 ตัวบัตรประชาชน (ไม่บังคับ)</label>
-              <input id="aoIdLast4" class="input" type="text" inputmode="numeric" maxlength="4" placeholder="ตัวเลข 4 หลัก" />
-            </div>
-            <div class="field">
-              <label for="aoReason">หมายเหตุ / สาเหตุ (ไม่บังคับ)</label>
-              <textarea id="aoReason" class="textarea" placeholder="รายละเอียดสั้น ๆ"></textarea>
-            </div>
-            <div class="field">
-              <label for="aoStatus">สถานะ</label>
-              <select id="aoStatus" class="select">
-                <option value="active">เฝ้าระวัง</option>
-                <option value="resolved">ปลดสถานะแล้ว</option>
-              </select>
+            <div class="add-form-grid">
+              <div class="field span-2">
+                <label for="aoFullName">ชื่อ-นามสกุล *</label>
+                <input id="aoFullName" class="input" type="text" placeholder="ระบุชื่อ-นามสกุลลูกค้า" required />
+              </div>
+              <div class="field">
+                <label for="aoPhone">เบอร์โทรศัพท์ (ไม่บังคับ)</label>
+                <input id="aoPhone" class="input" type="tel" placeholder="เช่น 0812345678" />
+              </div>
+              <div class="field">
+                <label for="aoIdLast4">เลขท้าย 4 ตัวบัตรประชาชน (ไม่บังคับ)</label>
+                <input id="aoIdLast4" class="input" type="text" inputmode="numeric" maxlength="4" placeholder="ตัวเลข 4 หลัก" />
+              </div>
+              <div class="field span-2">
+                <label for="aoReason">หมายเหตุ / สาเหตุ (ไม่บังคับ)</label>
+                <textarea id="aoReason" class="textarea" placeholder="รายละเอียดสั้น ๆ"></textarea>
+              </div>
+              <div class="field">
+                <label for="aoStatus">สถานะ</label>
+                <select id="aoStatus" class="select">
+                  <option value="active">เฝ้าระวัง</option>
+                  <option value="resolved">ปลดสถานะแล้ว</option>
+                </select>
+              </div>
             </div>
             <button type="submit" id="btnAddOnlySubmit" class="btn btn-primary btn-block">บันทึกรายชื่อ</button>
           </form>
@@ -1630,27 +2269,29 @@
 
         <!-- Shown when user can SELECT blacklist_customers -->
         <div id="listBrowseArea" class="hidden">
-          <form id="listFilterForm" class="search-box" style="margin-bottom:10px;">
-            <div class="search-input-wrap">
-              <span class="s-icon">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <path d="m21 21-4.3-4.3"></path>
-                </svg>
-              </span>
-              <input id="listSearchInput" class="input" style="min-height:44px;" type="search" placeholder="กรองตามชื่อ เบอร์โทร หรือเลขท้าย 4 ตัว" />
-            </div>
-            <button type="submit" class="btn btn-secondary btn-sm" style="min-height:44px;">กรอง</button>
-          </form>
+          <div class="filter-toolbar">
+            <form id="listFilterForm" class="search-box">
+              <div class="search-input-wrap">
+                <span class="s-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                </span>
+                <input id="listSearchInput" class="input" style="min-height:46px;" type="search" placeholder="กรองตามชื่อ เบอร์โทร หรือเลขท้าย 4 ตัว" />
+              </div>
+              <button type="submit" class="btn btn-secondary btn-sm" style="min-height:46px;padding:0 16px;">กรอง</button>
+            </form>
 
-          <div class="chips" id="listStatusChips">
-            <button type="button" class="chip active" data-status="all">ทั้งหมด</button>
-            <button type="button" class="chip" data-status="active">เฝ้าระวัง</button>
-            <button type="button" class="chip" data-status="resolved">ปลดสถานะแล้ว</button>
+            <div class="chips" id="listStatusChips">
+              <button type="button" class="chip active" data-status="all">ทั้งหมด</button>
+              <button type="button" class="chip" data-status="active">เฝ้าระวัง</button>
+              <button type="button" class="chip" data-status="resolved">ปลดสถานะแล้ว</button>
+            </div>
           </div>
 
           <div id="listMetaText" style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;"></div>
-          <div id="listContainer"></div>
+          <div id="listContainer" class="cards-grid"></div>
           <div id="listPager" class="pager hidden">
             <button type="button" id="btnListPrev" class="btn btn-secondary btn-sm">ก่อนหน้า</button>
             <span id="listPageInfo">หน้า 1</span>
@@ -1664,16 +2305,13 @@
         <div class="sec-head">
           <h2>ประวัติการใช้งาน</h2>
           <div class="sec-tools">
-            <button type="button" id="btnOpenExportLogs" class="btn btn-secondary btn-sm hidden" aria-haspopup="dialog">
+            <button type="button" id="btnOpenExportLogs" class="btn btn-secondary btn-sm hidden">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               ส่งออก
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-2px;opacity:0.85;">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
             </button>
             <button type="button" id="btnRefreshLogs" class="btn btn-secondary btn-sm">รีเฟรช</button>
           </div>
@@ -1686,7 +2324,7 @@
           <button type="button" class="chip" data-action="DELETE_CUSTOMER">ลบลูกค้า</button>
           <button type="button" class="chip" data-action="UPDATE_PROFILE">ปรับสิทธิ์ผู้ใช้</button>
         </div>
-        <div id="logsContainer"></div>
+        <div id="logsContainer" class="cards-grid"></div>
         <div id="logsPager" class="pager hidden">
           <button type="button" id="btnLogsPrev" class="btn btn-secondary btn-sm">ก่อนหน้า</button>
           <span id="logsPageInfo">หน้า 1</span>
@@ -1724,29 +2362,38 @@
           </p>
         </details>
 
-        <div class="search-input-wrap" style="margin-bottom:10px;">
-          <span class="s-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-          </span>
-          <input id="adminSearchInput" class="input" style="min-height:44px;" type="search" placeholder="ค้นหาชื่อหรือ username พนักงาน" />
+        <div class="filter-toolbar">
+          <div class="search-input-wrap">
+            <span class="s-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+            </span>
+            <input id="adminSearchInput" class="input" style="min-height:46px;" type="search" placeholder="ค้นหาชื่อหรือ username พนักงาน" />
+          </div>
+
+          <div class="chips" id="adminFilterChips">
+            <button type="button" class="chip active" data-filter="all">ทั้งหมด</button>
+            <button type="button" class="chip" data-filter="pending">รออนุมัติ</button>
+            <button type="button" class="chip" data-filter="approved">อนุมัติแล้ว</button>
+            <button type="button" class="chip" data-filter="suspended">ถูกระงับ</button>
+          </div>
         </div>
 
-        <div class="chips" id="adminFilterChips">
-          <button type="button" class="chip active" data-filter="all">ทั้งหมด</button>
-          <button type="button" class="chip" data-filter="pending">รออนุมัติ</button>
-          <button type="button" class="chip" data-filter="approved">อนุมัติแล้ว</button>
-          <button type="button" class="chip" data-filter="suspended">ถูกระงับ</button>
-        </div>
-
-        <div id="usersContainer"></div>
+        <div id="usersContainer" class="cards-grid"></div>
       </section>
     </main>
 
     <!-- Bottom Navigation -->
-    <nav class="bottom-nav" id="bottomNav">
+    <nav class="bottom-nav" id="bottomNav" aria-label="เมนูหลัก">
+      <div class="sidebar-brand">
+        <img src="./icon-192.png" alt="โลโก้ 688" />
+        <div class="sidebar-brand-text">
+          <div class="sidebar-brand-title">688 ตรวจสอบลูกค้า</div>
+          <div class="sidebar-brand-sub">ระบบภายในร้าน</div>
+        </div>
+      </div>
       <button type="button" class="nav-item hidden" data-tab="search" id="navSearch">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
@@ -1779,6 +2426,16 @@
         <span>แอดมิน</span>
         <span class="nav-badge hidden" id="navPendingBadge">0</span>
       </button>
+      <div class="sidebar-footer">
+        <button type="button" class="sf-user" id="btnSidebarAccount" aria-label="เปิดข้อมูลบัญชี">
+          <span class="sf-av" id="sidebarAvatar">U</span>
+          <span class="sf-meta">
+            <span class="sf-name" id="sidebarName">-</span>
+            <span class="sf-role" id="sidebarRole">-</span>
+          </span>
+        </button>
+        <div class="sf-ver" id="sidebarVersion">v1.0.4</div>
+      </div>
     </nav>
   </div>
 
@@ -1878,14 +2535,38 @@
       </div>
 
       <div id="exportModalForm">
-        <div class="export-section-lbl" style="margin-top:0;">เลือกรูปแบบไฟล์ที่ต้องการส่งออก</div>
+        <div class="export-section-lbl">ขอบเขตข้อมูล</div>
+        <div class="export-seg" id="expScopeSeg">
+          <button type="button" class="active" data-exp-scope="filtered">ตามตัวกรองปัจจุบัน</button>
+          <button type="button" data-exp-scope="all">ทั้งหมดในระบบ</button>
+        </div>
+        <div id="expScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
+
+        <div class="export-section-lbl">โทนสีรูปภาพ (PNG)</div>
+        <div class="export-seg" id="expThemeSeg">
+          <button type="button" class="active" data-exp-theme="light">โทนสว่าง (อ่านชัด)</button>
+          <button type="button" data-exp-theme="dark">โทนมืด (เข้ากับแอป)</button>
+        </div>
+
+        <div class="export-section-lbl">ความคมชัด (PDF / รูปภาพ)</div>
+        <div class="export-seg" id="expQualitySeg">
+          <button type="button" class="active" data-exp-quality="high">คมชัดสูง 300 DPI (แนะนำ)</button>
+          <button type="button" data-exp-quality="standard">มาตรฐาน (ไฟล์เล็ก)</button>
+        </div>
+
+        <label class="export-check">
+          <input type="checkbox" id="expMaskPhone" />
+          <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678) ก่อนส่งออก PDF / รูปภาพ</span>
+        </label>
+
+        <div class="export-section-lbl">เลือกรูปแบบไฟล์</div>
         <div class="export-grid">
           <button type="button" class="export-opt" data-exp-format="pdf">
             <span class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#fca5a5;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
             </span>
             <span class="export-opt-title">PDF (.pdf)</span>
-            <span class="export-opt-desc">รายงานขนาด A4 พร้อมโลโก้ 688 ภาษาไทยคมชัด</span>
+            <span class="export-opt-desc">รายงาน A4 300 DPI พร้อมโลโก้ 688 คมชัดระดับสิ่งพิมพ์</span>
           </button>
 
           <button type="button" class="export-opt" data-exp-format="png">
@@ -1893,7 +2574,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
             </span>
             <span class="export-opt-title">รูปภาพ (.png)</span>
-            <span class="export-opt-desc">แบ่งแผ่นอัตโนมัติ อ่านง่ายเมื่อส่งเข้าแชท</span>
+            <span class="export-opt-desc">ภาพ HD กว้าง 2160 px อ่านชัดแม้ซูมหรือส่งเข้าแชท</span>
           </button>
 
           <button type="button" class="export-opt" data-exp-format="csv">
@@ -1913,30 +2594,10 @@
           </button>
         </div>
 
-        <button type="button" class="btn btn-secondary btn-block" data-exp-format="print" style="margin-bottom:14px;">
+        <button type="button" class="btn btn-secondary btn-block" data-exp-format="print">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           พิมพ์หน้า A4 / บันทึก PDF ตัวอักษรเวกเตอร์
         </button>
-
-        <div style="border-top:1px solid var(--border-soft);padding-top:12px;">
-          <div class="export-section-lbl" style="margin-top:0;">ขอบเขตข้อมูล</div>
-          <div class="export-seg" id="expScopeSeg">
-            <button type="button" class="active" data-exp-scope="filtered">ตามตัวกรองปัจจุบัน</button>
-            <button type="button" data-exp-scope="all">ทั้งหมดในระบบ</button>
-          </div>
-          <div id="expScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
-
-          <div class="export-section-lbl">โทนสีรูปภาพ (PNG)</div>
-          <div class="export-seg" id="expThemeSeg">
-            <button type="button" class="active" data-exp-theme="light">โทนสว่าง (อ่านชัด)</button>
-            <button type="button" data-exp-theme="dark">โทนมืด (เข้ากับแอป)</button>
-          </div>
-
-          <label class="export-check">
-            <input type="checkbox" id="expMaskPhone" />
-            <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678) ก่อนส่งออก PDF / รูปภาพ</span>
-          </label>
-        </div>
       </div>
 
       <div id="exportModalBusy" class="export-busy hidden">
@@ -1956,7 +2617,14 @@
         </button>
       </div>
       <div id="exportLogsForm">
-        <div class="export-section-lbl" style="margin-top:0;">เลือกรูปแบบไฟล์ที่ต้องการส่งออก</div>
+        <div class="export-section-lbl">ขอบเขตประวัติ</div>
+        <div class="export-seg" id="expLogScopeSeg">
+          <button type="button" class="active" data-exp-log-scope="filtered">ตามตัวกรองปัจจุบัน</button>
+          <button type="button" data-exp-log-scope="all">ประวัติทั้งหมด</button>
+        </div>
+        <div id="expLogScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
+
+        <div class="export-section-lbl">เลือกรูปแบบไฟล์</div>
         <div class="export-grid" style="grid-template-columns:1fr 1fr 1fr;">
           <button type="button" class="export-opt" data-exp-log-format="pdf">
             <span class="export-opt-icon" style="background:rgba(239,68,68,0.16);color:#fca5a5;">
@@ -1980,15 +2648,6 @@
             <span class="export-opt-desc">ข้อมูลเต็ม</span>
           </button>
         </div>
-
-        <div style="border-top:1px solid var(--border-soft);padding-top:12px;">
-          <div class="export-section-lbl" style="margin-top:0;">ขอบเขตประวัติ</div>
-          <div class="export-seg" id="expLogScopeSeg">
-            <button type="button" class="active" data-exp-log-scope="filtered">ตามตัวกรองปัจจุบัน</button>
-            <button type="button" data-exp-log-scope="all">ประวัติทั้งหมด</button>
-          </div>
-          <div id="expLogScopeHint" style="font-size:12px;color:var(--text-dim);margin-top:6px;"></div>
-        </div>
       </div>
       <div id="exportLogsBusy" class="export-busy hidden">
         <div class="spinner"></div>
@@ -2005,6 +2664,12 @@
         <button type="button" class="modal-close" data-close-modal="exportPreviewModal" aria-label="ปิด">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
         </button>
+      </div>
+      <div id="exportPreviewControls" class="hidden" style="margin-bottom:12px;">
+        <label class="export-check" style="margin-top:0;">
+          <input type="checkbox" id="cardMaskPhone" />
+          <span>ปกปิดเบอร์โทรบางส่วน (เช่น 081-xxx-5678)</span>
+        </label>
       </div>
       <div id="exportPreviewBody"></div>
       <div class="modal-foot">
@@ -2025,7 +2690,7 @@
       // =========================================================
       // CONFIGURATION
       // =========================================================
-      const APP_VERSION = 'v1.0.3';
+      const APP_VERSION = 'v1.0.4';
       const SUPABASE_URL = 'https://koxfyacynopmdmjzwabu.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gUd2PWmOVLZl0NNXfdKPyA_YPeMjHe_';
       const AUTH_EMAIL_DOMAIN = 'pleang.com';
@@ -2104,9 +2769,16 @@
         // Export options & active preview assets
         expScope: 'filtered',
         expTheme: 'light',
+        expQuality: 'high',
         expLogScope: 'filtered',
         previewAssets: [],
+        previewCardCustomer: null,
         logoImgCache: undefined,
+        // Modal back-button stack (Android hardware back / edge swipe)
+        modalStack: [],
+        modalHistoryActive: false,
+        ignorePopCount: 0,
+        modalBackTimer: null,
         // SW update worker
         waitingWorker: null
       };
@@ -2219,14 +2891,56 @@
         return can('can_view_all') || can('can_edit_status') || can('can_delete') || can('can_export_csv');
       }
 
-      function openModal(id) {
-        $(id).classList.remove('hidden');
+      function syncModalBodyLock() {
+        document.body.classList.toggle('modal-open', state.modalStack.length > 0);
       }
 
-      function closeModal(id) {
-        $(id).classList.add('hidden');
+      function openModal(id) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        if (state.modalBackTimer) {
+          clearTimeout(state.modalBackTimer);
+          state.modalBackTimer = null;
+        }
+        const existingIdx = state.modalStack.indexOf(id);
+        if (existingIdx >= 0) state.modalStack.splice(existingIdx, 1);
+        state.modalStack.push(id);
+        syncModalBodyLock();
+
+        if (!state.modalHistoryActive && window.history && typeof window.history.pushState === 'function') {
+          try {
+            window.history.pushState({ appModalLayer: true }, '');
+            state.modalHistoryActive = true;
+          } catch {}
+        }
+      }
+
+      function closeModal(id, opts = {}) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.add('hidden');
         if (id === 'exportPreviewModal') {
           clearPreviewAssets();
+          state.previewCardCustomer = null;
+        }
+        const idx = state.modalStack.indexOf(id);
+        if (idx >= 0) state.modalStack.splice(idx, 1);
+        syncModalBodyLock();
+
+        if (!opts.fromPopState && state.modalStack.length === 0 && state.modalHistoryActive) {
+          if (state.modalBackTimer) clearTimeout(state.modalBackTimer);
+          state.modalBackTimer = setTimeout(() => {
+            state.modalBackTimer = null;
+            if (state.modalStack.length === 0 && state.modalHistoryActive) {
+              if (window.history && window.history.state && window.history.state.appModalLayer) {
+                state.ignorePopCount += 1;
+                window.history.back();
+              } else {
+                state.modalHistoryActive = false;
+              }
+            }
+          }, 80);
         }
       }
 
@@ -2310,9 +3024,14 @@
           return;
         }
 
-        // Update header & nav
+        // Update header, sidebar & nav
+        const roleLabel = data.is_owner ? 'เจ้าของร้าน' : (data.is_admin ? 'แอดมิน' : 'พนักงาน');
+        const initialChar = getInitial(data.display_name);
         $('topbarSub').textContent = `${data.display_name} (@${data.username})`;
-        $('btnAccountMenu').textContent = getInitial(data.display_name);
+        $('btnAccountMenu').textContent = initialChar;
+        $('sidebarAvatar').textContent = initialChar;
+        $('sidebarName').textContent = data.display_name;
+        $('sidebarRole').textContent = `${roleLabel} · @${data.username}`;
 
         $('navSearch').classList.toggle('hidden', !availableTabs.includes('search'));
         $('navList').classList.toggle('hidden', !availableTabs.includes('list'));
@@ -2631,6 +3350,9 @@
         if (can('can_delete')) {
           actions.push(`<button type="button" class="btn btn-danger btn-sm" data-cust-action="delete" data-cust-source="${source}" data-cust-id="${esc(c.id)}">ลบถาวร</button>`);
         }
+        if (can('can_export_csv')) {
+          actions.push(`<button type="button" class="btn btn-secondary btn-sm" data-cust-action="card-png" data-cust-source="${source}" data-cust-id="${esc(c.id)}">การ์ดรูป</button>`);
+        }
 
         const updatedNote = c.updated_by_name
           ? `อัปเดตล่าสุด: ${esc(formatThaiDateTime(c.updated_at))} โดย ${esc(c.updated_by_name)}`
@@ -2928,6 +3650,14 @@
         return String(phone);
       }
 
+      function safeFileName(name) {
+        return String(name || 'export')
+          .trim()
+          .replace(/[\\/:*?"<>|\r\n]+/g, '_')
+          .replace(/\s+/g, '-')
+          .slice(0, 60) || 'export';
+      }
+
       function todayStamp() {
         const d = new Date();
         return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
@@ -2974,7 +3704,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
       }
 
       function clearPreviewAssets() {
@@ -2998,18 +3728,20 @@
 
       async function loadLogoImage() {
         if (state.logoImgCache !== undefined) return state.logoImgCache;
-        return new Promise((resolve) => {
+        const tryLoad = (src) => new Promise((resolve) => {
           const img = new Image();
-          img.onload = () => {
-            state.logoImgCache = img;
-            resolve(img);
-          };
-          img.onerror = () => {
-            state.logoImgCache = null;
-            resolve(null);
-          };
-          img.src = './icon-192.png';
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
         });
+        const hiRes = await tryLoad('./icon-512.png');
+        if (hiRes) {
+          state.logoImgCache = hiRes;
+          return hiRes;
+        }
+        const fallback = await tryLoad('./icon-192.png');
+        state.logoImgCache = fallback;
+        return fallback;
       }
 
       function drawRoundedRect(ctx, x, y, w, h, r) {
@@ -3385,18 +4117,22 @@
           await waitForThaiFonts();
           const logoImg = await loadLogoImage();
 
+          const isHighQ = state.expQuality !== 'standard';
+          const renderScale = isHighQ ? 2 : 1;
+
           if (format === 'pdf') {
-            setExportBusy(true, `กำลังสร้างเอกสาร PDF (${rows.length.toLocaleString('th-TH')} รายการ)...`);
+            setExportBusy(true, `กำลังสร้างเอกสาร PDF ความละเอียด${isHighQ ? 'สูง 300 DPI' : 'มาตรฐาน'} (${rows.length.toLocaleString('th-TH')} รายการ)...`);
             const pages = await renderCustomerTablePages(rows, {
               width: PDF_CANVAS_W,
               height: PDF_CANVAS_H,
+              scale: renderScale,
               theme: 'light',
               maskPhone: useMask,
               scopeLabel,
               logoImg,
               fixedHeight: true,
               mime: 'image/jpeg',
-              quality: 0.9
+              quality: isHighQ ? 0.96 : 0.9
             });
             const pdfBlob = buildPdfBlobFromJpegs(pages);
             const filename = `customers-report-${stamp}.pdf`;
@@ -3407,23 +4143,24 @@
               label: `เอกสาร PDF (${pages.length} หน้า, ${rows.length.toLocaleString('th-TH')} รายการ)`,
               filename,
               blob: pdfBlob,
-              meta: `${formatBytes(pdfBlob.size)} | A4 แนวตั้ง | ${scopeLabel}`
+              meta: `${formatBytes(pdfBlob.size)} | A4 ${isHighQ ? '300 DPI' : '150 DPI'} | ${scopeLabel}`
             }]);
             return;
           }
 
           if (format === 'png') {
-            setExportBusy(true, `กำลังสร้างรูปภาพ (${rows.length.toLocaleString('th-TH')} รายการ)...`);
+            setExportBusy(true, `กำลังสร้างรูปภาพ${isHighQ ? 'ความคมชัดสูง HD' : ''} (${rows.length.toLocaleString('th-TH')} รายการ)...`);
             const pngPages = await renderCustomerTablePages(rows, {
               width: PNG_WIDTH,
               height: 1520,
+              scale: renderScale,
               theme,
               maskPhone: useMask,
               scopeLabel,
               logoImg,
               fixedHeight: false,
               mime: 'image/png',
-              quality: 0.95
+              quality: 0.98
             });
             closeModal('exportModal');
             const items = pngPages.map((pg, idx) => ({
@@ -3610,13 +4347,20 @@
         const totalPages = pageChunks.length;
         const results = [];
 
+        const scale = opts.scale || 1;
+
         for (let p = 0; p < totalPages; p++) {
           const chunk = pageChunks[p];
           const canvasH = opts.fixedHeight ? maxH : Math.min(maxH, Math.ceil(chunk.endY + footerH + 14));
+          const physW = Math.round(W * scale);
+          const physH = Math.round(canvasH * scale);
           const canvas = document.createElement('canvas');
-          canvas.width = W;
-          canvas.height = canvasH;
+          canvas.width = physW;
+          canvas.height = physH;
           const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
 
           // Background
           ctx.fillStyle = palette.bg;
@@ -3829,13 +4573,225 @@
           const dataUrl = canvas.toDataURL(opts.mime, opts.quality);
           const bytes = dataUrlToUint8Array(dataUrl);
           const blob = new Blob([bytes], { type: opts.mime });
-          results.push({ width: W, height: canvasH, bytes, blob });
+          results.push({ width: physW, height: physH, bytes, blob });
           // Release canvas buffer
           canvas.width = 1;
           canvas.height = 1;
         }
 
         return results;
+      }
+
+      // ---------------------------------------------------------
+      // Single Customer Warning Card PNG (for sharing to LINE)
+      // ---------------------------------------------------------
+      async function openCustomerCardPreview(customer) {
+        state.previewCardCustomer = customer;
+        const mask = $('cardMaskPhone').checked;
+        await renderAndShowCustomerCard(customer, mask);
+      }
+
+      async function renderAndShowCustomerCard(c, useMask) {
+        await waitForThaiFonts();
+        const logoImg = await loadLogoImage();
+
+        const W = 1080;
+        const pad = 54;
+        const innerW = W - pad * 2;
+        const isActive = c.status === 'active';
+        const accentColor = isActive ? '#ef4444' : '#f59e0b';
+        const accentSoft = isActive ? 'rgba(239,68,68,0.16)' : 'rgba(245,158,11,0.16)';
+        const accentBorder = isActive ? 'rgba(239,68,68,0.5)' : 'rgba(245,158,11,0.5)';
+        const accentText = isActive ? '#fca5a5' : '#fcd34d';
+        const statusLabel = isActive ? 'เฝ้าระวัง' : 'ปลดสถานะแล้ว';
+
+        // Measure dynamic text height
+        const mc = document.createElement('canvas');
+        mc.width = W;
+        mc.height = 100;
+        const mctx = mc.getContext('2d');
+
+        mctx.font = `700 44px ${EXPORT_FONT}`;
+        const nameLines = wrapCanvasText(mctx, c.full_name || '-', innerW - 64, 4);
+
+        mctx.font = `400 28px ${EXPORT_FONT}`;
+        const reasonLines = wrapCanvasText(mctx, c.reason || 'ไม่มีหมายเหตุเพิ่มเติม', innerW - 64, 8);
+
+        const nameBlockH = nameLines.length * 58;
+        const reasonBoxH = Math.max(108, 66 + reasonLines.length * 42);
+        const H = Math.max(760, 180 + nameBlockH + 170 + reasonBoxH + 148);
+
+        const cardScale = 2;
+        const physW = W * cardScale;
+        const physH = H * cardScale;
+        const canvas = document.createElement('canvas');
+        canvas.width = physW;
+        canvas.height = physH;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(cardScale, cardScale);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Dark navy gradient background
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(1, '#0b0f19');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer card container
+        const cardX = 30;
+        const cardY = 30;
+        const cardW = W - 60;
+        const cardH = H - 60;
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 30);
+        ctx.fillStyle = '#151d2e';
+        ctx.fill();
+        ctx.strokeStyle = '#26314a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Top colored status bar clipped to rounded card
+        ctx.save();
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 30);
+        ctx.clip();
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(cardX, cardY, cardW, 14);
+        ctx.restore();
+
+        // Header row: Logo + Title + Status Pill
+        let y = cardY + 46;
+        if (logoImg) {
+          ctx.save();
+          drawRoundedRect(ctx, pad + 10, y, 74, 74, 16);
+          ctx.clip();
+          ctx.drawImage(logoImg, pad + 10, y, 74, 74);
+          ctx.restore();
+        }
+        const tx = logoImg ? pad + 104 : pad + 10;
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = `700 28px ${EXPORT_FONT}`;
+        ctx.fillText('รายงานแจ้งเตือนลูกค้า', tx, y + 6);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `400 20px ${EXPORT_FONT}`;
+        ctx.fillText('ข้อมูลตรวจสอบภายในร้าน', tx, y + 44);
+
+        // Status pill on right
+        ctx.font = `700 22px ${EXPORT_FONT}`;
+        const pillW = Math.max(150, ctx.measureText(statusLabel).width + 44);
+        const pillH = 48;
+        const pillX = W - pad - 10 - pillW;
+        const pillY = y + 12;
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 24);
+        ctx.fillStyle = accentSoft;
+        ctx.fill();
+        ctx.strokeStyle = accentBorder;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = accentText;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(statusLabel, pillX + pillW / 2, pillY + pillH / 2 + 1);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+
+        y += 108;
+
+        // Divider
+        ctx.strokeStyle = '#26314a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad + 10, y);
+        ctx.lineTo(W - pad - 10, y);
+        ctx.stroke();
+
+        y += 30;
+
+        // Customer Name
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `500 20px ${EXPORT_FONT}`;
+        ctx.fillText('ชื่อ-นามสกุลลูกค้า', pad + 10, y);
+        y += 32;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 44px ${EXPORT_FONT}`;
+        nameLines.forEach((ln, i) => ctx.fillText(ln, pad + 10, y + i * 58));
+        y += nameBlockH + 26;
+
+        // 2-box info row: Phone + ID last 4
+        const gap = 18;
+        const boxW = (innerW - 20 - gap) / 2;
+        const boxH = 104;
+        const phoneStr = c.phone ? (useMask ? maskPhone(c.phone) : c.phone) : 'ไม่ระบุ';
+        const idStr = c.id_last4 ? `XXXX-${c.id_last4}` : 'ไม่ระบุ';
+        const infoBoxes = [
+          { lbl: 'เบอร์โทรศัพท์', val: phoneStr },
+          { lbl: 'เลขท้าย 4 ตัวบัตรประชาชน', val: idStr }
+        ];
+        infoBoxes.forEach((b, bi) => {
+          const bx = pad + 10 + bi * (boxW + gap);
+          drawRoundedRect(ctx, bx, y, boxW, boxH, 16);
+          ctx.fillStyle = '#111827';
+          ctx.fill();
+          ctx.strokeStyle = '#26314a';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = `500 18px ${EXPORT_FONT}`;
+          ctx.fillText(b.lbl, bx + 20, y + 18);
+          ctx.fillStyle = '#f1f5f9';
+          ctx.font = `700 28px ${EXPORT_FONT}`;
+          ctx.fillText(b.val, bx + 20, y + 52);
+        });
+        y += boxH + 22;
+
+        // Reason box
+        drawRoundedRect(ctx, pad + 10, y, innerW - 20, reasonBoxH, 16);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        ctx.strokeStyle = accentBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = accentText;
+        ctx.font = `600 19px ${EXPORT_FONT}`;
+        ctx.fillText('หมายเหตุ / สาเหตุ', pad + 32, y + 18);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `400 28px ${EXPORT_FONT}`;
+        reasonLines.forEach((ln, li) => ctx.fillText(ln, pad + 32, y + 52 + li * 42));
+
+        // Footer
+        const fy = cardY + cardH - 86;
+        ctx.strokeStyle = '#26314a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pad + 10, fy);
+        ctx.lineTo(W - pad - 10, fy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = `400 18px ${EXPORT_FONT}`;
+        const updatedTxt = `อัปเดตล่าสุด: ${formatThaiDateTime(c.updated_at)}${c.updated_by_name ? ` โดย ${c.updated_by_name}` : ''}`;
+        ctx.fillText(updatedTxt, pad + 10, fy + 16);
+        ctx.fillStyle = '#64748b';
+        ctx.font = `400 17px ${EXPORT_FONT}`;
+        const footRight = `สร้างการ์ด: ${formatThaiDateTime(new Date().toISOString())}${useMask ? ' (ปกปิดเบอร์โทร)' : ''}`;
+        ctx.fillText(footRight, pad + 10, fy + 44);
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const bytes = dataUrlToUint8Array(dataUrl);
+        const blob = new Blob([bytes], { type: 'image/png' });
+        canvas.width = 1;
+        canvas.height = 1;
+
+        const filename = `alert-card-${safeFileName(c.full_name)}-${todayStamp()}.png`;
+        showFilePreviewModal('การ์ดแจ้งเตือนรายบุคคล', [{
+          kind: 'image',
+          label: c.full_name,
+          filename,
+          blob,
+          meta: `${physW}x${physH} px (HD) | ${formatBytes(blob.size)}`
+        }], true);
       }
 
       // ---------------------------------------------------------
@@ -3868,7 +4824,7 @@
         $('printReportRoot').innerHTML = `
           <div class="pr-head">
             <div class="pr-brand">
-              <img src="./icon-192.png" alt="688" />
+              <img src="./icon-512.png" alt="688" />
               <div>
                 <h1 class="pr-title">รายงานตรวจสอบรายชื่อลูกค้า</h1>
                 <p class="pr-sub">${esc(scopeLabel)}</p>
@@ -3903,8 +4859,17 @@
           </div>
         `;
 
+        document.body.classList.add('printing-report');
+        const cleanupPrint = () => {
+          document.body.classList.remove('printing-report');
+        };
+        window.addEventListener('afterprint', cleanupPrint, { once: true });
         setTimeout(() => {
-          window.print();
+          try {
+            window.print();
+          } finally {
+            setTimeout(cleanupPrint, 2000);
+          }
         }, 250);
       }
 
@@ -4064,7 +5029,7 @@
               label: `เอกสาร PDF (${pages.length} หน้า, ${allRows.length.toLocaleString('th-TH')} รายการ)`,
               filename,
               blob: pdfBlob,
-              meta: `${formatBytes(pdfBlob.size)} | A4 แนวตั้ง | ${scopeLabel}`
+              meta: `${formatBytes(pdfBlob.size)} | A4 300 DPI | ${scopeLabel}`
             }]);
           }
         } catch (err) {
@@ -4127,12 +5092,19 @@
         const out = [];
         const exportTime = formatThaiDateTime(new Date().toISOString());
 
+        const scale = 2;
+        const physW = W * scale;
+        const physH = H * scale;
+
         for (let p = 0; p < totalPages; p++) {
           const ch = chunks[p];
           const canvas = document.createElement('canvas');
-          canvas.width = W;
-          canvas.height = H;
+          canvas.width = physW;
+          canvas.height = physH;
           const ctx = canvas.getContext('2d');
+          ctx.scale(scale, scale);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#0f3d91';
@@ -4228,8 +5200,8 @@
           ctx.fillText(`หน้า ${p + 1} / ${totalPages}  (${APP_VERSION})`, W - margin, fy);
           ctx.textAlign = 'left';
 
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-          out.push({ width: W, height: H, bytes: dataUrlToUint8Array(dataUrl) });
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
+          out.push({ width: physW, height: physH, bytes: dataUrlToUint8Array(dataUrl) });
           canvas.width = 1;
           canvas.height = 1;
         }
@@ -4239,9 +5211,11 @@
       // ---------------------------------------------------------
       // Preview / Download / Web Share Modal
       // ---------------------------------------------------------
-      function showFilePreviewModal(title, items) {
+      function showFilePreviewModal(title, items, isSingleCard = false) {
         clearPreviewAssets();
         $('exportPreviewTitle').textContent = title;
+        $('exportPreviewControls').classList.toggle('hidden', !isSingleCard);
+        if (!isSingleCard) state.previewCardCustomer = null;
 
         const assets = items.map((it) => {
           const url = URL.createObjectURL(it.blob);
@@ -4275,7 +5249,8 @@
           ? '<div style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:4px;">บน iOS หรือ LINE สามารถกดค้างที่รูปภาพเพื่อบันทึกลงเครื่องได้เช่นกัน</div>'
           : '<div style="font-size:12px;color:var(--text-dim);text-align:center;margin-top:4px;">ระบบสั่งดาวน์โหลดไฟล์ให้อัตโนมัติแล้ว หากไม่เริ่มให้กดปุ่มด้านบน</div>';
 
-        $('exportPreviewBody').innerHTML = bodyHtml + noteHtml;
+        const multiClass = assets.length > 1 && hasImages ? 'preview-grid multi' : 'preview-grid';
+        $('exportPreviewBody').innerHTML = `<div class="${multiClass}">${bodyHtml}</div>` + noteHtml;
         openModal('exportPreviewModal');
       }
 
@@ -4655,8 +5630,11 @@
             u.display_name = newName;
             if (isSelf) {
               state.profile.display_name = newName;
+              const initCh = getInitial(newName);
               $('topbarSub').textContent = `${newName} (@${state.profile.username})`;
-              $('btnAccountMenu').textContent = getInitial(newName);
+              $('btnAccountMenu').textContent = initCh;
+              $('sidebarAvatar').textContent = initCh;
+              $('sidebarName').textContent = newName;
             }
             renderUsers();
             toast('เปลี่ยนชื่อที่แสดงเรียบร้อย', 'success');
@@ -4677,7 +5655,7 @@
           ['เพิ่มรายชื่อ', can('can_add')],
           ['แก้ไข/ปลดสถานะ', can('can_edit_status')],
           ['ลบรายชื่อถาวร', can('can_delete')],
-          ['ส่งออก CSV', can('can_export_csv')],
+          ['ส่งออกข้อมูล (CSV/PDF/รูป/JSON)', can('can_export_csv')],
           ['ดูประวัติระบบ', can('can_view_logs')]
         ];
 
@@ -4719,6 +5697,7 @@
       function bindEvents() {
         $('authVersion').textContent = APP_VERSION;
         $('gateVersion').textContent = APP_VERSION;
+        $('sidebarVersion').textContent = APP_VERSION;
 
         // Password visibility toggles
         document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
@@ -4750,6 +5729,7 @@
 
         // Header actions
         $('btnAccountMenu').addEventListener('click', openAccountModal);
+        $('btnSidebarAccount').addEventListener('click', openAccountModal);
         $('btnRefreshTop').addEventListener('click', async () => {
           await loadProfileAndRoute(true);
           toast('รีเฟรชข้อมูลล่าสุดแล้ว', 'success');
@@ -4796,6 +5776,13 @@
           btn.classList.add('active');
           state.expTheme = btn.dataset.expTheme;
         });
+        $('expQualitySeg').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-exp-quality]');
+          if (!btn) return;
+          document.querySelectorAll('#expQualitySeg button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.expQuality = btn.dataset.expQuality;
+        });
         $('exportModal').addEventListener('click', (e) => {
           const btn = e.target.closest('[data-exp-format]');
           if (!btn) return;
@@ -4815,6 +5802,13 @@
           const btn = e.target.closest('[data-exp-log-format]');
           if (!btn) return;
           runLogsExport(btn.dataset.expLogFormat);
+        });
+
+        // Single-card privacy mask toggle inside preview modal
+        $('cardMaskPhone').addEventListener('change', () => {
+          if (state.previewCardCustomer) {
+            renderAndShowCustomerCard(state.previewCardCustomer, $('cardMaskPhone').checked);
+          }
         });
 
         // Preview modal share / download actions
@@ -4920,6 +5914,7 @@
             if (act === 'edit') openEditCustomerModal(c);
             else if (act === 'toggle-status') toggleCustomerStatus(c);
             else if (act === 'delete') confirmDeleteCustomer(c);
+            else if (act === 'card-png') openCustomerCardPreview(c);
             return;
           }
           // Open extra permissions modal
@@ -4940,9 +5935,122 @@
         // Close topmost open modal on Escape key
         document.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
-          ['confirmModal', 'exportPreviewModal', 'exportLogsModal', 'exportModal', 'extraPermModal', 'customerModal', 'accountModal'].forEach((mid) => {
-            if (!$(mid).classList.contains('hidden')) closeModal(mid);
-          });
+          if (state.modalStack.length > 0) {
+            closeModal(state.modalStack[state.modalStack.length - 1]);
+          }
+        });
+
+        // Android hardware Back / edge-swipe closes topmost open modal instead of exiting app
+        window.addEventListener('popstate', () => {
+          if (state.ignorePopCount > 0) {
+            state.ignorePopCount -= 1;
+            if (state.modalStack.length > 0 && window.history && typeof window.history.pushState === 'function') {
+              try {
+                window.history.pushState({ appModalLayer: true }, '');
+                state.modalHistoryActive = true;
+              } catch {}
+            } else {
+              state.modalHistoryActive = false;
+            }
+            return;
+          }
+          if (state.modalStack.length > 0) {
+            const topId = state.modalStack[state.modalStack.length - 1];
+            closeModal(topId, { fromPopState: true });
+            if (state.modalStack.length > 0 && window.history && typeof window.history.pushState === 'function') {
+              try {
+                window.history.pushState({ appModalLayer: true }, '');
+                state.modalHistoryActive = true;
+              } catch {}
+            } else {
+              state.modalHistoryActive = false;
+            }
+          } else {
+            state.modalHistoryActive = false;
+          }
+        });
+
+        // Hide mobile bottom nav while virtual keyboard is open (prevents floating nav over keys)
+        const isTextEntryEl = (el) => {
+          if (!el || !el.tagName) return false;
+          const tag = el.tagName.toLowerCase();
+          if (tag === 'textarea' || tag === 'select') return true;
+          if (tag === 'input') {
+            const t = (el.type || 'text').toLowerCase();
+            return !['checkbox', 'radio', 'button', 'submit', 'reset', 'hidden', 'file'].includes(t);
+          }
+          return false;
+        };
+        let inputFocused = false;
+        let lastVvW = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+        let baseViewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        const syncKbdOpen = () => {
+          const curW = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+          const curH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+          if (Math.abs(curW - lastVvW) > 60) {
+            lastVvW = curW;
+            baseViewportH = curH;
+          } else if (!inputFocused && curH > baseViewportH) {
+            baseViewportH = curH;
+          }
+          if (window.innerWidth >= 768) {
+            document.body.classList.remove('kbd-open');
+            return;
+          }
+          document.body.classList.toggle('kbd-open', inputFocused);
+        };
+        document.addEventListener('focusin', (e) => {
+          if (isTextEntryEl(e.target)) {
+            inputFocused = true;
+            syncKbdOpen();
+          }
+        });
+        document.addEventListener('focusout', () => {
+          setTimeout(() => {
+            inputFocused = isTextEntryEl(document.activeElement);
+            syncKbdOpen();
+          }, 120);
+        });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', syncKbdOpen);
+        }
+        window.addEventListener('resize', () => {
+          syncKbdOpen();
+          syncBannerStack();
+        });
+        window.addEventListener('orientationchange', () => {
+          setTimeout(() => {
+            lastVvW = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+            baseViewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            syncKbdOpen();
+            syncBannerStack();
+          }, 250);
+        });
+
+        // In-app WebView buttons (LINE / Facebook / Instagram / WeChat)
+        $('btnCopyAppUrl').addEventListener('click', async () => {
+          const url = window.location.href;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(url);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = url;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            toast('คัดลอกลิงก์แล้ว นำไปเปิดใน Chrome หรือ Safari ได้เลย', 'success');
+          } catch {
+            toast('คัดลอกไม่สำเร็จ กรุณากดคัดลอก URL จากแถบด้านบน', 'error');
+          }
+        });
+        $('btnDismissInApp').addEventListener('click', () => {
+          $('inAppBanner').classList.add('hidden');
+          syncBannerStack();
         });
 
         // Confirm modal OK
@@ -4966,6 +6074,36 @@
       // =========================================================
       // SERVICE WORKER REGISTRATION & UPDATE DETECTION
       // =========================================================
+      function syncBannerStack() {
+        const stack = $('bannerStack');
+        if (!stack) return;
+        const bars = Array.from(stack.querySelectorAll('.top-banner'));
+        let firstSet = false;
+        bars.forEach((b) => {
+          const vis = !b.classList.contains('hidden');
+          if (vis && !firstSet) {
+            b.classList.add('is-first-visible');
+            firstSet = true;
+          } else {
+            b.classList.remove('is-first-visible');
+          }
+        });
+        const h = firstSet ? Math.ceil(stack.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty('--banner-h', `${h}px`);
+      }
+
+      function detectInAppBrowser() {
+        const ua = navigator.userAgent || '';
+        const isInApp = /Line\/|FBAN|FBAV|FBIOS|FB_IAB|Instagram|MicroMessenger/i.test(ua);
+        if (!isInApp) return;
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        $('inAppBannerText').textContent = isIOS
+          ? 'เปิดผ่านเบราว์เซอร์ในแอปแชทอยู่ อาจบันทึกไฟล์หรือเพิ่มไอคอนไม่ได้ แนะนำให้คัดลอกลิงก์ไปเปิดใน Safari'
+          : 'เปิดผ่านเบราว์เซอร์ในแอปแชทอยู่ อาจบันทึกไฟล์หรือติดตั้งแอปไม่ได้ แนะนำให้เปิดผ่าน Chrome';
+        $('inAppBanner').classList.remove('hidden');
+        syncBannerStack();
+      }
+
       function registerSW() {
         if (!('serviceWorker' in navigator)) return;
         let refreshing = false;
@@ -4980,6 +6118,7 @@
             if (reg.waiting) {
               state.waitingWorker = reg.waiting;
               $('updateBanner').classList.remove('hidden');
+              syncBannerStack();
             }
             reg.addEventListener('updatefound', () => {
               const nw = reg.installing;
@@ -4988,6 +6127,7 @@
                 if (nw.state === 'installed' && navigator.serviceWorker.controller) {
                   state.waitingWorker = nw;
                   $('updateBanner').classList.remove('hidden');
+              syncBannerStack();
                 }
               });
             });
@@ -5000,6 +6140,8 @@
       // =========================================================
       async function init() {
         bindEvents();
+        detectInAppBrowser();
+        syncBannerStack();
         registerSW();
 
         if (!window.supabase || typeof window.supabase.createClient !== 'function') {
@@ -5032,6 +6174,13 @@
             setVisibleView('auth');
           } else if (event === 'TOKEN_REFRESHED' && session) {
             state.session = session;
+          } else if (event === 'SIGNED_IN' && session) {
+            const prevId = state.session?.user?.id || null;
+            const nextId = session.user?.id || null;
+            if (prevId !== nextId || !state.profile) {
+              state.session = session;
+              loadProfileAndRoute(false);
+            }
           }
         });
       }
