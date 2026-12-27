@@ -1,4 +1,4 @@
-const CACHE_NAME = 'customer-check-app-v5';
+const CACHE_NAME = 'customer-check-app-v6';
 const APP_ASSETS = [
   './',
   './index.html',

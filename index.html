@@ -1066,6 +1066,42 @@
       margin-top: 8px;
     }
 
+    .user-delete-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--danger-border);
+    }
+    .btn-delete-user {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--danger-border);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-delete-user:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(248, 113, 113, 0.72);
+      color: #ffffff;
+    }
+    .btn-delete-user:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-delete-user:focus-visible {
+      outline: 2px solid #fca5a5;
+      outline-offset: 2px;
+    }
+
     /* Audit Log Card */
     .log-card {
       background: var(--card);
@@ -2126,7 +2162,7 @@
       </div>
     </div>
 
-    <div class="version-tag" id="authVersion">v1.0.4</div>
+    <div class="version-tag" id="authVersion">v1.0.5</div>
   </div>
 
   <!-- Gate Screen (Pending Approval / Suspended / No Permission) -->
@@ -2150,7 +2186,7 @@
         <button type="button" id="btnGateLogout" class="btn btn-secondary btn-block">ออกจากระบบ</button>
       </div>
     </div>
-    <div class="version-tag" id="gateVersion">v1.0.4</div>
+    <div class="version-tag" id="gateVersion">v1.0.5</div>
   </div>
 
   <!-- Main App Shell -->
@@ -2323,6 +2359,7 @@
           <button type="button" class="chip" data-action="EDIT_CUSTOMER">แก้ไขลูกค้า</button>
           <button type="button" class="chip" data-action="DELETE_CUSTOMER">ลบลูกค้า</button>
           <button type="button" class="chip" data-action="UPDATE_PROFILE">ปรับสิทธิ์ผู้ใช้</button>
+          <button type="button" class="chip" data-action="DELETE_USER">ลบบัญชีผู้ใช้</button>
         </div>
         <div id="logsContainer" class="cards-grid"></div>
         <div id="logsPager" class="pager hidden">
@@ -2358,7 +2395,8 @@
           <summary>วิธีจัดการเมื่อพนักงานลาออก หรือลืมรหัสผ่าน</summary>
           <p>
             1. <strong>ตัดสิทธิ์ทันที:</strong> ติ๊กช่อง "ระงับบัญชี" ในการ์ดของพนักงานคนนั้น คำสั่งค้นหาหรือแก้ไขจากเครื่องดังกล่าวจะถูกฐานข้อมูลปฏิเสธทันที<br />
-            2. <strong>ลบบัญชีถาวร / รีเซ็ตรหัสผ่าน:</strong> เข้าแดชบอร์ด Supabase เมนู Authentication &gt; Users เพื่อลบผู้ใช้หรือเปลี่ยนรหัสผ่าน (ประวัติการทำงานเดิมจะยังถูกเก็บไว้ในแท็บประวัติ)
+            2. <strong>ลบบัญชีถาวรออกจากระบบ:</strong> เมื่อติ๊ก "ระงับบัญชี" แล้ว จะมีปุ่ม <strong>"ลบผู้ใช้นี้ถาวร"</strong> แสดงด้านล่างการ์ด กดเพื่อลบทั้งบัญชีล็อกอินและการ์ดออกได้ทันที (ประวัติการทำงานเก่าในแท็บประวัติจะยังอยู่ครบ)<br />
+            3. <strong>รีเซ็ตรหัสผ่าน:</strong> เข้าแดชบอร์ด Supabase เมนู Authentication &gt; Users เพื่อเปลี่ยนรหัสผ่านใหม่
           </p>
         </details>
 
@@ -2434,7 +2472,7 @@
             <span class="sf-role" id="sidebarRole">-</span>
           </span>
         </button>
-        <div class="sf-ver" id="sidebarVersion">v1.0.4</div>
+        <div class="sf-ver" id="sidebarVersion">v1.0.5</div>
       </div>
     </nav>
   </div>
@@ -2690,7 +2728,7 @@
       // =========================================================
       // CONFIGURATION
       // =========================================================
-      const APP_VERSION = 'v1.0.4';
+      const APP_VERSION = 'v1.0.5';
       const SUPABASE_URL = 'https://koxfyacynopmdmjzwabu.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gUd2PWmOVLZl0NNXfdKPyA_YPeMjHe_';
       const AUTH_EMAIL_DOMAIN = 'pleang.com';
@@ -2708,6 +2746,7 @@
       const ICON_BAN = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>';
       const ICON_LOCK = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c4b5fd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
       const ICON_SLIDERS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>';
+      const ICON_TRASH = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
       const PERM_LABELS = {
         is_owner: 'เจ้าของร้าน',
@@ -2729,7 +2768,8 @@
         ADD_CUSTOMER: { label: 'เพิ่มรายชื่อ', cls: 'badge-accent' },
         EDIT_CUSTOMER: { label: 'แก้ไขรายชื่อ', cls: 'badge-warning' },
         DELETE_CUSTOMER: { label: 'ลบรายชื่อ', cls: 'badge-danger' },
-        UPDATE_PROFILE: { label: 'ปรับสิทธิ์ผู้ใช้', cls: 'badge-success' }
+        UPDATE_PROFILE: { label: 'ปรับสิทธิ์ผู้ใช้', cls: 'badge-success' },
+        DELETE_USER: { label: 'ลบบัญชีผู้ใช้', cls: 'badge-danger' }
       };
 
       const TAB_TITLES = {
@@ -2870,6 +2910,12 @@
         if (msg.includes('email rate limit') || msg.includes('rate limit')) return 'ทำรายการบ่อยเกินไป กรุณารอสักครู่แล้วลองใหม่';
         if (msg.includes('signup is disabled') || msg.includes('signups not allowed')) return 'ระบบปิดรับสมัครสมาชิกใหม่อยู่ กรุณาติดต่อแอดมิน';
         if (msg.includes('email not confirmed')) return 'บัญชียังไม่ได้ยืนยันอีเมล กรุณาตรวจสอบการตั้งค่า Auth';
+        if (msg.includes('admin_delete_user') && (msg.includes('could not find') || msg.includes('does not exist'))) return 'ยังไม่พบฟังก์ชัน admin_delete_user ในฐานข้อมูล กรุณารันคำสั่ง SQL ใน Supabase ก่อนใช้งาน';
+        if (msg.includes('account must be suspended before deletion')) return 'ต้องติ๊ก "ระงับบัญชี" ก่อนจึงจะลบบัญชีนี้ถาวรได้';
+        if (msg.includes('cannot delete owner account')) return 'ไม่สามารถลบบัญชีเจ้าของร้านได้';
+        if (msg.includes('cannot delete your own account')) return 'ไม่สามารถลบบัญชีของตัวเองได้';
+        if (msg.includes('only owner can delete admin account')) return 'เฉพาะเจ้าของร้านเท่านั้นที่ลบบัญชีแอดมินได้';
+        if (msg.includes('user not found')) return 'ไม่พบข้อมูลบัญชีนี้แล้ว กรุณากดรีเฟรช';
         if (msg.includes('permission denied')) return 'คุณไม่มีสิทธิ์ทำรายการนี้ หรือบัญชีถูกระงับ';
         if (msg.includes('failed to fetch') || msg.includes('network')) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต';
         return err?.message || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
@@ -4928,6 +4974,10 @@
           });
           return `บัญชี @${d.target_username || '-'}: ${changes.join(', ') || 'ไม่มีการเปลี่ยนแปลง'}`;
         }
+        if (log.action === 'DELETE_USER') {
+          const roleNote = d.was_admin ? ' (แอดมิน)' : '';
+          return `ลบบัญชีถาวร: ${d.target_display_name || '-'} (@${d.target_username || '-'})${roleNote}`;
+        }
         return JSON.stringify(d);
       }
 
@@ -5339,6 +5389,9 @@
             }
           });
           detailText = `บัญชี @${esc(d.target_username || '-')}: ${changes.join(', ') || 'ไม่มีการเปลี่ยนแปลง'}`;
+        } else if (log.action === 'DELETE_USER') {
+          const roleNote = d.was_admin ? ' (แอดมิน)' : '';
+          detailText = `ลบบัญชีถาวร: <strong>${esc(d.target_display_name || '-')}</strong> (@${esc(d.target_username || '-')})${roleNote}`;
         } else {
           detailText = esc(JSON.stringify(d));
         }
@@ -5392,18 +5445,19 @@
         }
 
         state.users = Array.isArray(data) ? data : [];
+        updateAdminStats();
+        renderUsers();
+      }
+
+      function updateAdminStats() {
         const pendingCount = state.users.filter((u) => !u.is_approved && !u.is_suspended && !u.is_owner).length;
         const activeCount = state.users.filter((u) => (u.is_approved || u.is_owner) && !u.is_suspended).length;
-
         $('statTotalUsers').textContent = String(state.users.length);
         $('statPendingUsers').textContent = String(pendingCount);
         $('statActiveUsers').textContent = String(activeCount);
-
         const badge = $('navPendingBadge');
         badge.textContent = pendingCount > 99 ? '99+' : String(pendingCount);
         badge.classList.toggle('hidden', pendingCount <= 0);
-
-        renderUsers();
       }
 
       function renderUsers() {
@@ -5479,6 +5533,19 @@
           ? `สิทธิ์เพิ่มเติม / แก้ชื่อ (${extraCount}/2 เปิดอยู่)`
           : 'สิทธิ์เพิ่มเติม / แก้ชื่อ';
 
+        const isSuspended = Boolean(u.is_suspended);
+        const canDeleteUser = isSuspended && !isOwnerRow && !isSelf && (Boolean(state.profile.is_owner) || !u.is_admin);
+        const deleteBtnHtml = canDeleteUser
+          ? `
+            <div class="user-delete-wrap">
+              <button type="button" class="btn-delete-user" data-delete-user="${esc(u.user_id)}">
+                ${ICON_TRASH}
+                <span>ลบผู้ใช้นี้ถาวร</span>
+              </button>
+            </div>
+          `
+          : '';
+
         let note = '';
         if (isOwnerRow) {
           note = isSelf
@@ -5486,6 +5553,10 @@
             : 'บัญชีเจ้าของร้านถูกป้องกัน ไม่สามารถแก้ไขสิทธิ์หรือระงับได้';
         } else if (isSelf) {
           note = 'ไม่สามารถเปลี่ยนสถานะแอดมิน การอนุมัติ หรือระงับบัญชีของตัวเองได้';
+        } else if (isSuspended && u.is_admin && !state.profile.is_owner) {
+          note = 'บัญชีนี้ถูกระงับแล้ว เฉพาะเจ้าของร้านเท่านั้นที่ลบบัญชีแอดมินถาวรได้';
+        } else if (isSuspended) {
+          note = 'บัญชีนี้ถูกระงับแล้ว สามารถกดลบถาวรด้านบน หรือเอาติ๊กออกเพื่อคืนสิทธิ์ได้';
         } else if (u.is_admin) {
           note = 'บัญชีนี้เป็นแอดมิน จึงมีสิทธิ์ใช้งานทุกฟีเจอร์อัตโนมัติ';
         }
@@ -5522,6 +5593,7 @@
               ${chkTileHtml(u.user_id, 'is_suspended', 'ระงับบัญชี', Boolean(u.is_suspended), lockAdminStatus, 'chk-danger')}
             </div>
 
+            ${deleteBtnHtml}
             ${note ? `<div class="perm-note">${esc(note)}</div>` : ''}
           </div>
         `;
@@ -5556,17 +5628,57 @@
         if (idx >= 0) {
           state.users[idx][field] = value;
         }
-        const pendingCount = state.users.filter((u) => !u.is_approved && !u.is_suspended && !u.is_owner).length;
-        const activeCount = state.users.filter((u) => (u.is_approved || u.is_owner) && !u.is_suspended).length;
-        $('statPendingUsers').textContent = String(pendingCount);
-        $('statActiveUsers').textContent = String(activeCount);
-        const badge = $('navPendingBadge');
-        badge.textContent = pendingCount > 99 ? '99+' : String(pendingCount);
-        badge.classList.toggle('hidden', pendingCount <= 0);
-
+        updateAdminStats();
         renderUsers();
         toast(`บันทึก "${PERM_LABELS[field] || field}" เรียบร้อย`, 'success');
         return true;
+      }
+
+      function confirmDeleteUser(userId, btnEl) {
+        const u = state.users.find((x) => x.user_id === userId);
+        if (!u) return;
+        if (u.user_id === state.profile.user_id) {
+          toast('ไม่สามารถลบบัญชีของตัวเองได้', 'error');
+          return;
+        }
+        if (u.is_owner) {
+          toast('ไม่สามารถลบบัญชีเจ้าของร้านได้', 'error');
+          return;
+        }
+        if (!u.is_suspended) {
+          toast('ต้องติ๊ก "ระงับบัญชี" ก่อนจึงจะลบบัญชีนี้ได้', 'error');
+          return;
+        }
+        if (u.is_admin && !state.profile.is_owner) {
+          toast('เฉพาะเจ้าของร้านเท่านั้นที่ลบบัญชีแอดมินได้', 'error');
+          return;
+        }
+
+        askConfirm(
+          'ยืนยันลบบัญชีผู้ใช้ถาวร',
+          `ต้องการลบบัญชี "${u.display_name}" (@${u.username}) ออกจากระบบถาวรใช่หรือไม่? บัญชีนี้จะไม่สามารถเข้าสู่ระบบได้อีกและถูกนำออกจากหน้ารายชื่อทันที (ประวัติการทำงานเดิมในแท็บประวัติจะยังคงอยู่ครบ)`,
+          'ลบบัญชีถาวร',
+          'btn-danger',
+          async () => {
+            if (btnEl) {
+              btnEl.disabled = true;
+              btnEl.textContent = 'กำลังลบบัญชี...';
+            }
+            const { error } = await state.sb.rpc('admin_delete_user', { p_user_id: userId });
+            if (error) {
+              if (btnEl) {
+                btnEl.disabled = false;
+                btnEl.innerHTML = `${ICON_TRASH}<span>ลบผู้ใช้นี้ถาวร</span>`;
+              }
+              toast(translateAuthError(error), 'error');
+              return;
+            }
+            state.users = state.users.filter((x) => x.user_id !== userId);
+            updateAdminStats();
+            renderUsers();
+            toast(`ลบบัญชี @${u.username} ถาวรเรียบร้อยแล้ว`, 'success');
+          }
+        );
       }
 
       function openExtraPermModal(userId) {
@@ -5921,6 +6033,12 @@
           const extraBtn = e.target.closest('[data-open-extra]');
           if (extraBtn) {
             openExtraPermModal(extraBtn.dataset.openExtra);
+            return;
+          }
+          // Permanently delete suspended staff user
+          const delUserBtn = e.target.closest('[data-delete-user]');
+          if (delUserBtn) {
+            confirmDeleteUser(delUserBtn.dataset.deleteUser, delUserBtn);
             return;
           }
         });
